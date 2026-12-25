@@ -1,0 +1,212 @@
+{
+  "component": "inferred_forearms_and_relaxed_hands",
+  "state": "implemented",
+  "task": "Author two relaxed five-digit hands and matching forearm continuations from direct NumPy arrays and locally implemented implicit surfaces",
+  "implementation": "Python standard library and NumPy only; no modeler, render engine, service or API",
+  "source_artifact": "hands.py",
+  "source_sha256": "132930baab2d86d3fa9c2f2a3bccb0e98a9daa1ffa92ee395ce25bf3326816bd",
+  "dependencies": [
+    {
+      "artifact": "body.py",
+      "sha256": "9bf793f6822d65df3da5fd4e29ef3b54f951b6ea6cc686c6f164c0f0b1490a87",
+      "purpose": "Upper forearm crop cross section at Y=.87"
+    }
+  ],
+  "reference": {
+    "path": "IMG_1116.jpeg",
+    "sha256": "bdd253fc7335d01bd4d23d83c572a79743e7cdd56d3ef0ee1e592da8269ddad6",
+    "observation": "Source viewed; wrists, hands and distal forearms absent from crop; all added surfaces inferred"
+  },
+  "coordinates": "Y up,+Z front,metres",
+  "anchors": {
+    "lower_arm_L": [
+      -0.299,
+      1.03,
+      0.013
+    ],
+    "hand_L": [
+      -0.311,
+      0.755,
+      0.038
+    ],
+    "lower_arm_R": [
+      0.299,
+      1.03,
+      0.013
+    ],
+    "hand_R": [
+      0.311,
+      0.755,
+      0.038
+    ]
+  },
+  "new_materials": {
+    "nail": {
+      "baseColorFactor": [
+        0.91,
+        0.66,
+        0.66,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.3
+    }
+  },
+  "join_contract": {
+    "body_crop_Y": 0.87,
+    "body_section_center": [
+      0.301,
+      0.87,
+      0.0227
+    ],
+    "body_section_radii": [
+      0.0403,
+      0.0367
+    ],
+    "hidden_overlap_Y": [
+      0.87,
+      0.91
+    ],
+    "forearm_hand_join": "overlapping anatomically tapered sections; hand skin itself is welded"
+  },
+  "validation": {
+    "command": "python assets/portrait/modules/hands.py",
+    "meshes": 14,
+    "vertices": 22282,
+    "triangles": 44288,
+    "valid_indices": true,
+    "finite_vertices_uv": true,
+    "degenerate_triangles": 0,
+    "seconds": 0.635,
+    "mesh_details": [
+      {
+        "name": "Hands/Forearm_R",
+        "vertices": 1402,
+        "triangles": 2800,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Continuous_Palm_Five_Digits_R",
+        "vertices": 9134,
+        "triangles": 18264,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1
+      },
+      {
+        "name": "Hands/Nail_index_R",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Nail_middle_R",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Nail_ring_R",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Nail_little_R",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Nail_thumb_R",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Forearm_L",
+        "vertices": 1402,
+        "triangles": 2800,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Continuous_Palm_Five_Digits_L",
+        "vertices": 9134,
+        "triangles": 18264,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1
+      },
+      {
+        "name": "Hands/Nail_index_L",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Nail_middle_L",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Nail_ring_L",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Nail_little_L",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      },
+      {
+        "name": "Hands/Nail_thumb_L",
+        "vertices": 121,
+        "triangles": 216,
+        "valid_indices": true,
+        "finite": true,
+        "degenerate": 0
+      }
+    ],
+    "side_convention": "L negative X; R positive X",
+    "label_correction_preserved_all_geometry_arrays": true,
+    "label_correction_bones_match_geometry": true
+  },
+  "limitations": [
+    "All hand proportions and relaxed pose are inferred from portrait crop",
+    "Forearms and hands use rigid lower_arm and hand bone attachments; individual digit deformation weights are not authored",
+    "Hand skin is one closed connected component per hand; forearm and upper-arm joins overlap but are not welded",
+    "Independent integrated visual review pending"
+  ],
+  "visual_review": "pending"
+}

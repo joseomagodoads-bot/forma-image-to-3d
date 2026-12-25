@@ -1,0 +1,51 @@
+{
+  "category": "object",
+  "size": [
+    600,
+    600
+  ],
+  "reference_sha256": "efa374615c0b321c97969fb65c3aad69b08cbd6f82eadf7fa34b742d16ce7a60",
+  "method": "hollow",
+  "camera": {
+    "cx": 300,
+    "floor": 558,
+    "pitch": 0,
+    "scale": 0.0036
+  },
+  "anchors": {
+    "south": [
+      300,
+      542,
+      0
+    ],
+    "north": [
+      300,
+      162,
+      0
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "role": "volume",
+      "box": [
+        20,
+        20,
+        582,
+        582
+      ],
+      "anchors": [
+        "south",
+        "north"
+      ],
+      "sample": [
+        300,
+        244
+      ],
+      "profiles": [],
+      "test": "Open rim",
+      "hidden": "The assumed rear profile is rounded.",
+      "parent": null
+    }
+  ]
+}

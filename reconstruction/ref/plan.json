@@ -1,0 +1,703 @@
+{
+  "reference_sha256": "6e7dd53e8493f3311024f4611e3b30fcb89404efe9ed4a88e24be60d5a1e7e50",
+  "size": [
+    1008,
+    1792
+  ],
+  "category": "portrait",
+  "method": "parts",
+  "camera": {
+    "cx": 491,
+    "floor": 1652,
+    "pitch": 19.876874070078834,
+    "scale": 0.001046
+  },
+  "anchors": {
+    "crown": [
+      455,
+      33,
+      0
+    ],
+    "hair_part": [
+      438,
+      87,
+      0
+    ],
+    "temple_L": [
+      416,
+      197,
+      0
+    ],
+    "temple_R": [
+      548,
+      166,
+      0
+    ],
+    "brow_L": [
+      437,
+      187,
+      0
+    ],
+    "brow_R": [
+      510,
+      155,
+      0
+    ],
+    "eye_L": [
+      446,
+      218,
+      114
+    ],
+    "eye_R": [
+      520,
+      187,
+      114
+    ],
+    "eye_outer_L": [
+      422,
+      222,
+      0
+    ],
+    "eye_inner_L": [
+      465,
+      219,
+      0
+    ],
+    "eye_inner_R": [
+      503,
+      199,
+      0
+    ],
+    "eye_outer_R": [
+      548,
+      171,
+      0
+    ],
+    "face_center": [
+      483,
+      203,
+      0
+    ],
+    "nose": [
+      487,
+      234,
+      126
+    ],
+    "mouth": [
+      503,
+      254,
+      112
+    ],
+    "mouth_L": [
+      482,
+      260,
+      0
+    ],
+    "mouth_R": [
+      525,
+      244,
+      0
+    ],
+    "chin": [
+      513,
+      294,
+      84
+    ],
+    "ear_L": [
+      432,
+      243,
+      0
+    ],
+    "ear_R": [
+      572,
+      202,
+      0
+    ],
+    "earring_L": [
+      440,
+      278,
+      0
+    ],
+    "earring_R": [
+      572,
+      236,
+      0
+    ],
+    "neck": [
+      521,
+      303,
+      0
+    ],
+    "collar": [
+      521,
+      344,
+      62
+    ],
+    "collar_bottom": [
+      523,
+      383,
+      0
+    ],
+    "pendant": [
+      518,
+      406,
+      103
+    ],
+    "shoulder_L": [
+      393,
+      392,
+      -6
+    ],
+    "shoulder_R": [
+      640,
+      380,
+      -14
+    ],
+    "shoulder_edge_L": [
+      358,
+      375,
+      0
+    ],
+    "shoulder_edge_R": [
+      703,
+      362,
+      0
+    ],
+    "sleeve_L": [
+      336,
+      485,
+      0
+    ],
+    "sleeve_R": [
+      650,
+      431,
+      0
+    ],
+    "jersey_number": [
+      505,
+      502,
+      130
+    ],
+    "chest_badge": [
+      593,
+      440,
+      111
+    ],
+    "elbow_L": [
+      357,
+      622,
+      1
+    ],
+    "elbow_R": [
+      709,
+      474,
+      165
+    ],
+    "waist_L": [
+      402,
+      605,
+      0
+    ],
+    "waist_R": [
+      596,
+      605,
+      0
+    ],
+    "waist": [
+      493,
+      605,
+      0
+    ],
+    "hem_L": [
+      377,
+      644,
+      0
+    ],
+    "hem_center": [
+      478,
+      690,
+      0
+    ],
+    "hem_R": [
+      605,
+      689,
+      0
+    ],
+    "waistband_L": [
+      357,
+      665,
+      0
+    ],
+    "waistband_R": [
+      608,
+      710,
+      0
+    ],
+    "drawstring": [
+      466,
+      735,
+      106
+    ],
+    "hip_L": [
+      368,
+      804,
+      -18
+    ],
+    "hip_R": [
+      543,
+      803,
+      23
+    ],
+    "pelvis": [
+      460,
+      771,
+      0
+    ],
+    "shorts_badge": [
+      338,
+      819,
+      91
+    ],
+    "shorts_inner_L": [
+      450,
+      890,
+      0
+    ],
+    "shorts_inner_R": [
+      457,
+      894,
+      0
+    ],
+    "shorts_outer_L": [
+      279,
+      853,
+      0
+    ],
+    "shorts_outer_R": [
+      631,
+      914,
+      0
+    ],
+    "wrist_L": [
+      266,
+      843,
+      52
+    ],
+    "wrist_R": [
+      654,
+      330,
+      110
+    ],
+    "hand_L": [
+      261,
+      909,
+      0
+    ],
+    "hand_R": [
+      622,
+      246,
+      0
+    ],
+    "fingertip_L": [
+      279,
+      988,
+      0
+    ],
+    "fingertip_R": [
+      590,
+      181,
+      0
+    ],
+    "thumb_L": [
+      268,
+      953,
+      0
+    ],
+    "thumb_R": [
+      594,
+      222,
+      0
+    ],
+    "thigh_L": [
+      381,
+      995,
+      0
+    ],
+    "thigh_R": [
+      522,
+      995,
+      0
+    ],
+    "knee_L": [
+      412,
+      1173,
+      -15
+    ],
+    "knee_R": [
+      476,
+      1174,
+      118
+    ],
+    "calf_L": [
+      419,
+      1315,
+      0
+    ],
+    "calf_R": [
+      545,
+      1315,
+      0
+    ],
+    "ankle_L": [
+      469,
+      1571,
+      54
+    ],
+    "ankle_R": [
+      600,
+      1488,
+      -69
+    ],
+    "shoe_L": [
+      464,
+      1684,
+      0
+    ],
+    "shoe_R": [
+      610,
+      1601,
+      0
+    ],
+    "strap_center_L": [
+      470,
+      1677,
+      0
+    ],
+    "strap_center_R": [
+      584,
+      1606,
+      0
+    ],
+    "toe_L": [
+      482,
+      1722,
+      240
+    ],
+    "toe_R": [
+      567,
+      1650,
+      72
+    ],
+    "sole_L": [
+      471,
+      1756,
+      0
+    ],
+    "sole_R": [
+      583,
+      1686,
+      0
+    ],
+    "heel_tip_L": [
+      507,
+      1626,
+      0
+    ],
+    "heel_tip_R": [
+      661,
+      1482,
+      0
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "parent": null,
+      "role": "volume",
+      "box": [
+        282,
+        237,
+        652,
+        1599
+      ],
+      "anchors": [
+        "neck",
+        "hip_R",
+        "hip_L",
+        "knee_R",
+        "knee_L"
+      ],
+      "modules": [
+        "bust",
+        "legs"
+      ],
+      "sample": [
+        533,
+        928
+      ],
+      "test": "Distinct knees",
+      "hidden": "Thigh thickness"
+    },
+    {
+      "id": "gesture",
+      "parent": "body",
+      "role": "volume",
+      "box": [
+        233,
+        170,
+        752,
+        992
+      ],
+      "anchors": [
+        "wrist_L",
+        "elbow_L",
+        "elbow_R",
+        "wrist_R"
+      ],
+      "modules": [
+        "arms",
+        "uphand",
+        "downhand"
+      ],
+      "sample": [
+        695,
+        438
+      ],
+      "test": "Visible fingers and a hand touching the hair",
+      "hidden": "Palm and elbow depth"
+    },
+    {
+      "id": "face",
+      "parent": "body",
+      "role": "volume",
+      "box": [
+        370,
+        45,
+        618,
+        300
+      ],
+      "anchors": [
+        "eye_L",
+        "eye_R",
+        "mouth",
+        "chin"
+      ],
+      "modules": [
+        "visage",
+        "ocular",
+        "prism",
+        "liner",
+        "smile",
+        "auricle"
+      ],
+      "sample": [
+        479,
+        243
+      ],
+      "test": "Brown eyes and an open smile",
+      "hidden": "Skull profile"
+    },
+    {
+      "id": "hair",
+      "parent": "face",
+      "role": "strand",
+      "box": [
+        228,
+        28,
+        746,
+        738
+      ],
+      "anchors": [
+        "crown",
+        "hair_part",
+        "ear_L",
+        "ear_R"
+      ],
+      "modules": [
+        "crown",
+        "waves",
+        "bangs",
+        "tendrils"
+      ],
+      "sample": [
+        558,
+        123
+      ],
+      "test": "Long locks separate from the arm",
+      "hidden": "Hairstyle at the back"
+    },
+    {
+      "id": "jersey",
+      "parent": "body",
+      "role": "shell",
+      "box": [
+        330,
+        320,
+        727,
+        710
+      ],
+      "anchors": [
+        "collar",
+        "hem_R",
+        "hem_L"
+      ],
+      "modules": [
+        "jersey",
+        "sleeves"
+      ],
+      "sample": [
+        454,
+        474
+      ],
+      "test": "Slanted hem and green collar",
+      "hidden": "Folds at the back"
+    },
+    {
+      "id": "jersey_print",
+      "parent": "jersey",
+      "role": "mark",
+      "box": [
+        463,
+        387,
+        633,
+        547
+      ],
+      "anchors": [
+        "jersey_number",
+        "chest_badge"
+      ],
+      "modules": [
+        "badges"
+      ],
+      "sample": [
+        482,
+        510
+      ],
+      "test": "Number 10 printed on intact fabric",
+      "hidden": "Chest curvature"
+    },
+    {
+      "id": "shorts",
+      "parent": "body",
+      "role": "shell",
+      "box": [
+        275,
+        653,
+        650,
+        926
+      ],
+      "anchors": [
+        "waistband_L",
+        "waistband_R",
+        "drawstring"
+      ],
+      "modules": [
+        "shorts",
+        "drawstring"
+      ],
+      "sample": [
+        361,
+        766
+      ],
+      "test": "Drawstring, eyelets and white hem",
+      "hidden": "Back of waistband"
+    },
+    {
+      "id": "crest",
+      "parent": "shorts",
+      "role": "mark",
+      "box": [
+        299,
+        769,
+        378,
+        857
+      ],
+      "anchors": [
+        "shorts_badge"
+      ],
+      "modules": [
+        "badges"
+      ],
+      "sample": [
+        332,
+        814
+      ],
+      "test": "Crest follows fabric",
+      "hidden": "Side curvature"
+    },
+    {
+      "id": "jewelry",
+      "parent": "body",
+      "role": "strand",
+      "box": [
+        247,
+        209,
+        688,
+        863
+      ],
+      "anchors": [
+        "pendant",
+        "ear_L",
+        "ear_R"
+      ],
+      "modules": [
+        "jewels",
+        "chain"
+      ],
+      "sample": [
+        517,
+        405
+      ],
+      "test": "Open hoop earrings",
+      "hidden": "Clasp behind the neck"
+    },
+    {
+      "id": "feet",
+      "parent": "body",
+      "role": "volume",
+      "box": [
+        395,
+        1436,
+        681,
+        1759
+      ],
+      "anchors": [
+        "ankle_L",
+        "ankle_R"
+      ],
+      "modules": [
+        "feet"
+      ],
+      "sample": [
+        454,
+        1641
+      ],
+      "test": "Individual toes",
+      "hidden": "Feet and heels"
+    },
+    {
+      "id": "sandals",
+      "parent": "feet",
+      "role": "shell",
+      "box": [
+        399,
+        1474,
+        681,
+        1759
+      ],
+      "anchors": [
+        "ankle_L",
+        "ankle_R"
+      ],
+      "modules": [
+        "sandals"
+      ],
+      "sample": [
+        602,
+        1594
+      ],
+      "test": "Planted sole and raised heel on screen right",
+      "hidden": "Underside of outsole"
+    }
+  ]
+}

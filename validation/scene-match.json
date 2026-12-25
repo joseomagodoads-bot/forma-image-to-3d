@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "glb_sha256": "25c103e3427839b0018c022192f2f85aa282c6578bea2a4918be46e9a52ff0bd",
+  "f3_sha256": "7da3414277a6cdb1f9c86729927a14e0cd7f03b0ab47284cf104007232213450",
+  "vertices": 529207,
+  "triangles": 968237,
+  "materials": 30,
+  "bounds": [
+    [
+      -0.2855939567089081,
+      0.0,
+      -0.2084157019853592
+    ],
+    [
+      0.2673965096473694,
+      1.82529616355896,
+      0.31693801283836365
+    ]
+  ],
+  "bind_max_error": 3.71768520412985e-08,
+  "joints": 20,
+  "meshes": 330,
+  "implicit_white_meshes": 100,
+  "weight_sum_max_error": 5.960464477539063e-08,
+  "exact": [
+    "positions",
+    "normals",
+    "UV",
+    "colors",
+    "indices",
+    "face materials",
+    "PBR RGBA/roughness/metallic",
+    "decoded map pixels"
+  ],
+  "maps": 21
+}

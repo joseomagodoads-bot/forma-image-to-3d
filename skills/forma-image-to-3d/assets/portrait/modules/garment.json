@@ -1,0 +1,224 @@
+{
+  "component": "garment",
+  "task": "Reconstruct satin V-neck wrap bodice with thin shoulder straps and sculpted cloth folds as pure Python mesh arrays",
+  "implementation": "Python standard library plus numpy; authored triangles only",
+  "code_file": "garment.py",
+  "code_sha256": "39675791fc154ecd71c86347b70a7ae75299bf29faed082fc6addcd2a8fc2a62",
+  "input_image": "IMG_1116.jpeg",
+  "reference_sha256": "bdd253fc7335d01bd4d23d83c572a79743e7cdd56d3ef0ee1e592da8269ddad6",
+  "coordinates": {
+    "up": "+Y",
+    "front": "+Z",
+    "units": "metres"
+  },
+  "observed": [
+    "Black satin garment",
+    "V neckline",
+    "Thin black straps",
+    "Diagonal overlapping drape and folds"
+  ],
+  "inferred": [
+    "Hidden back panel and seams",
+    "Neutral upright pose conversion",
+    "Back strap attachment"
+  ],
+  "mesh_statistics": {
+    "mesh_count": 10,
+    "vertices": 16598,
+    "triangles": 33160,
+    "degenerate_triangles": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0
+  },
+  "surface_helpers": [
+    "torso_radii(y)",
+    "neckline_y(x)",
+    "garment_front_surface(x,y,folds=True)"
+  ],
+  "lace_attachment_bands": {
+    "L": {
+      "band_path": [
+        [
+          -0.19,
+          1.232,
+          0.137
+        ],
+        [
+          -0.225,
+          1.245,
+          0.123
+        ],
+        [
+          -0.267,
+          1.257,
+          0.095
+        ],
+        [
+          -0.299,
+          1.247,
+          0.07
+        ],
+        [
+          -0.305,
+          1.218,
+          0.04
+        ]
+      ],
+      "band_width_m": 0.029,
+      "thread_radius_m": 0.00042,
+      "bone": "shoulder_L",
+      "note": "loop positions infer off-shoulder drape"
+    },
+    "R": {
+      "band_path": [
+        [
+          0.19,
+          1.232,
+          0.137
+        ],
+        [
+          0.225,
+          1.245,
+          0.123
+        ],
+        [
+          0.267,
+          1.257,
+          0.095
+        ],
+        [
+          0.299,
+          1.247,
+          0.07
+        ],
+        [
+          0.305,
+          1.218,
+          0.04
+        ]
+      ],
+      "band_width_m": 0.029,
+      "thread_radius_m": 0.00042,
+      "bone": "shoulder_R",
+      "note": "loop positions infer off-shoulder drape"
+    }
+  },
+  "materials": {
+    "dress": {
+      "suggested_hex": "#17141d",
+      "roughness": 0.29,
+      "metallic": 0
+    },
+    "satin_seam": {
+      "suggested_hex": "#211d28",
+      "roughness": 0.38,
+      "metallic": 0
+    }
+  },
+  "integration_note": "Covered body surface should stay at least .002m behind garment_front_surface when Y<neckline_y(X). Cloth is an actual .0021m-thick closed shell.",
+  "verification": {
+    "executed": "garment.selftest()",
+    "finite": true,
+    "indexed": true,
+    "positive_closed_volume": true,
+    "visual_likeness_verified": false,
+    "photorealism_verified": false
+  },
+  "limitations": [
+    "Visual integration pending root rasterizer review",
+    "Satin response depends on actual material shader",
+    "Garment truncates at Y=.88, as portrait study; no lower-body invention"
+  ],
+  "meshes": [
+    {
+      "name": "Garment/Satin_bodice_closed_shell",
+      "vertices": 10976,
+      "triangles": 21952,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 0.0005389094608475321,
+      "minimum_double_area": 1.2381177650844233e-05
+    },
+    {
+      "name": "Garment/Diagonal_wrap_overlap",
+      "vertices": 1562,
+      "triangles": 3120,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 1.9321593326426758e-05,
+      "minimum_double_area": 3.899920439920379e-06
+    },
+    {
+      "name": "Garment/Shoulder_strap_L",
+      "vertices": 450,
+      "triangles": 896,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 4.618924396224633e-06,
+      "minimum_double_area": 2.9555147672783628e-06
+    },
+    {
+      "name": "Garment/Strap_stitch_L_-1",
+      "vertices": 282,
+      "triangles": 560,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 6.835924448092585e-08,
+      "minimum_double_area": 7.45568254931292e-08
+    },
+    {
+      "name": "Garment/Strap_stitch_L_1",
+      "vertices": 282,
+      "triangles": 560,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 6.835907923821992e-08,
+      "minimum_double_area": 7.45568254931292e-08
+    },
+    {
+      "name": "Garment/Shoulder_strap_R",
+      "vertices": 450,
+      "triangles": 896,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 4.619103200943529e-06,
+      "minimum_double_area": 2.9555147672783628e-06
+    },
+    {
+      "name": "Garment/Strap_stitch_R_-1",
+      "vertices": 282,
+      "triangles": 560,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 6.836053497877365e-08,
+      "minimum_double_area": 7.45564571729965e-08
+    },
+    {
+      "name": "Garment/Strap_stitch_R_1",
+      "vertices": 282,
+      "triangles": 560,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 6.836061023502111e-08,
+      "minimum_double_area": 7.455443778136228e-08
+    },
+    {
+      "name": "Garment/Neckline_rolled_binding",
+      "vertices": 1016,
+      "triangles": 2028,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 1.5496546665324047e-06,
+      "minimum_double_area": 4.004049778778219e-07
+    },
+    {
+      "name": "Garment/Lower_edge_rolled_binding",
+      "vertices": 1016,
+      "triangles": 2028,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume": 1.028154736978562e-06,
+      "minimum_double_area": 4.004437140517086e-07
+    }
+  ]
+}

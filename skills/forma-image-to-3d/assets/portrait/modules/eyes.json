@@ -1,0 +1,86 @@
+{
+  "task": "Revise illustrated portrait eye integration, relaxed aperture, iris radial field and irregular lash fans after initial independent review",
+  "status": "implemented",
+  "artifact": "assets/portrait/modules/eyes.py",
+  "source_image_sha256": "bdd253fc7335d01bd4d23d83c572a79743e7cdd56d3ef0ee1e592da8269ddad6",
+  "artifact_sha256": "26c93eaf31abbec02f5f12e461f50c256890b98b2b46d1ae303ad6b8ed75a4d8",
+  "runtime_dependencies": [
+    "Python standard library",
+    "numpy"
+  ],
+  "dependency_modules": [
+    "anatomy.py: face_surface(x,y), coordinated with face module"
+  ],
+  "external_modeler_used": false,
+  "external_generation_api_used": false,
+  "source_image_mapped_to_face": false,
+  "validation": {
+    "parts": 22,
+    "vertices": 32617,
+    "triangles": 62274,
+    "errors": [],
+    "materials": [
+      "brows",
+      "eye_white",
+      "iris_violet",
+      "lashes",
+      "pupil",
+      "skin",
+      "skin_shadow",
+      "waterline"
+    ],
+    "photo_projection": false,
+    "transparent_cornea": false,
+    "visual_review": "pending integration"
+  },
+  "deterministic_repeat_build": true,
+  "front_facing_triangle_fractions": {
+    "Eyes/Iris_Fibres_-1": 1.0,
+    "Eyes/Pupil_Recess_-1": 1.0,
+    "Eyes/Lid_Upper_-1": 1.0,
+    "Eyes/Lid_Lower_-1": 1.0,
+    "Eyes/Iris_Fibres_1": 1.0,
+    "Eyes/Pupil_Recess_1": 1.0,
+    "Eyes/Lid_Upper_1": 1.0,
+    "Eyes/Lid_Lower_1": 1.0
+  },
+  "outer_lid_face_seam_max_gap_metres": {
+    "Eyes/Lid_Upper_-1": 0.00010001659393310547,
+    "Eyes/Lid_Lower_-1": 0.00010001659393310547,
+    "Eyes/Lid_Upper_1": 0.00010001659393310547,
+    "Eyes/Lid_Lower_1": 0.00010001659393310547
+  },
+  "spatial_contract": {
+    "eye_centres": [
+      [
+        -0.064,
+        1.646,
+        0.11
+      ],
+      [
+        0.064,
+        1.646,
+        0.11
+      ]
+    ],
+    "radius": 0.033,
+    "aperture_half_width": 0.031,
+    "upper_height": 0.0115,
+    "lower_height": 0.0085,
+    "outward_corner_slope": 0.065
+  },
+  "changes": [
+    "Moved eye centre 9 mm backward and reduced almond aperture with anatomy coordination.",
+    "Reduced lid strip widths and wetline radii; smooth face connection and warm skin vertex multipliers [.93,.68,.62].",
+    "Added radial iris crypts and flecks; limbus based on physical iris radius rather than clipped mesh radius.",
+    "Reduced pupil radius to 4.75 mm and warm sclera brightness at lid edges.",
+    "Replaced evenly spaced long lash ticks with deterministic irregular clusters, shorter curved tapered fibres and lid-following direction.",
+    "Staggered overlapping finer brow hairs to remove regular comb appearance."
+  ],
+  "material_handling": "Colors are vertex multipliers; material base colors and light are supplied by the coordinator.",
+  "limits": [
+    "Iris and sclera remain opaque glossy meshes; no physical transparent cornea or refraction is claimed.",
+    "Geometric checks do not establish source likeness or realistic rendering.",
+    "Final integrated portrait and neutral close-up require independent visual review."
+  ]
+}

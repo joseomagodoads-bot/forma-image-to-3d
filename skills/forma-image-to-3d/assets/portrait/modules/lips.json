@@ -1,0 +1,76 @@
+{
+  "component": "lips_expression",
+  "status": "implemented",
+  "source_reference": "IMG_1116.jpeg",
+  "source_reference_inspected": true,
+  "code_artifact": "lips.py",
+  "code_sha256": "7b7cc6e0952d25783a5acfe3e3bf30dc37dbe6e0184cfcfa08b546e40b99477b",
+  "coordinate_system": {
+    "up": "+Y",
+    "front": "+Z",
+    "unit": "metre"
+  },
+  "dependencies": [
+    "anatomy.py:face_surface"
+  ],
+  "outputs": [
+    "Face/Lip_Upper_Cupid",
+    "Face/Lip_Lower_Volume",
+    "Face/Smile_Shallow_Recess",
+    "Face/Upper_Teeth_Subtle_Edge"
+  ],
+  "material_recommendations": {
+    "skin_lip": {
+      "color": "#d99298",
+      "roughness": 0.42
+    },
+    "mouth_inner": {
+      "color": "#613a43",
+      "roughness": 0.7
+    },
+    "teeth": {
+      "color": "#eee4d4",
+      "roughness": 0.28
+    }
+  },
+  "measurements": {
+    "mouth_center": [
+      0,
+      1.522,
+      0.12765389119056542
+    ],
+    "mouth_half_width": 0.033,
+    "skin_offset_range_m": [
+      6e-05,
+      0.0051
+    ]
+  },
+  "validation": {
+    "parts": 4,
+    "vertices": 9072,
+    "triangles": 18128,
+    "degenerate_triangles": 0,
+    "invalid_indices": 0,
+    "all_finite": true,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "outward_winding": true
+  },
+  "visual_review": "Reference and previous render inspected; updated integrated render pending",
+  "photorealism_verified": false,
+  "limits": [
+    "Expression is inferred from a stylized three-quarter portrait.",
+    "Mouth recess is a shallow geometry layer above an intact head surface, not a full oral cavity.",
+    "No jaw rig or speech blendshapes are supplied."
+  ],
+  "prohibited_tool_use": false,
+  "execution_method": "Python standard library and NumPy only; no modeler, generator service, or image projection.",
+  "task": "Correct the previous narrow outlined mouth into integrated vermilion volumes",
+  "changes": [
+    "Upper lip height expanded to 4.8 mm plus a soft 1.6 mm Cupid bow; lower lip height expanded to 8.2 mm.",
+    "Rounded body thickness 3.6/4.9 mm upper/lower and squared sinusoidal profile give a tangential outer transition.",
+    "Switched lip shells to existing skin_lip material to reduce dark graphic outline; no new material key.",
+    "Smile has a restrained asymmetric rise, 2.4 mm central parting, and subtly broader upper tooth sliver.",
+    "Micrometre furrows attenuated; full oral cavity is still not implemented."
+  ]
+}

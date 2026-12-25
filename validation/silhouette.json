@@ -1,0 +1,6 @@
+{
+  "intersection_over_union": 0.9526473253484592,
+  "missing_px": 11970,
+  "extra_px": 11597,
+  "notice": "Only the outline at the calibrated camera angle is compared. This score excludes identity, materials and depth."
+}

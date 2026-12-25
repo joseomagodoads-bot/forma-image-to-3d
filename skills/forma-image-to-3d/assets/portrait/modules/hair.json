@@ -1,0 +1,144 @@
+{
+  "module": "hair.py",
+  "status": "implemented",
+  "coordinate_system": "Y-up, +Z front",
+  "mesh_count": 6,
+  "triangles": 171584,
+  "guide_locks": 58,
+  "strand_count": 650,
+  "source_sha256": "59a04fee8f8e943caacba8d2bcc1e84fbf48a340d1f59cd0a6dc15101cc25570",
+  "dependencies": [
+    "Python standard library",
+    "numpy"
+  ],
+  "inspected_reference": "IMG_1116.jpeg",
+  "changes": [
+    "Added tapered closed root lead-ins buried at 90% ellipsoidal cranial radius, with special scalp anchors for cheek wisps.",
+    "Reduced broad lock width and slightly rounded depth with low-frequency asymmetric flow and cross-section variation.",
+    "Removed regular 37-wave scalp ripples, replacing them with much smaller low-frequency variation.",
+    "Grouped fine strand angles stochastically, staggered endpoints, reduced radii, tapered both ends, and assigned most to the existing subtle material.",
+    "Preserved all 58 full three-dimensional primary guides and 650 fine/free strands, including back and side geometry."
+  ],
+  "checks": [
+    {
+      "name": "Hair/Cranial_roots",
+      "vertices": 2404,
+      "triangles": 4664,
+      "finite": true,
+      "valid_indices": true,
+      "zero_area_triangles": 0,
+      "minimum_twice_triangle_area": 1.8563461757677248e-08,
+      "bounds_min": [
+        -0.16391266882419586,
+        1.535076379776001,
+        -0.1616431325674057
+      ],
+      "bounds_max": [
+        0.1639491617679596,
+        1.840999960899353,
+        0.1370370090007782
+      ]
+    },
+    {
+      "name": "Hair/Primary_dark_locks",
+      "vertices": 18140,
+      "triangles": 32128,
+      "finite": true,
+      "valid_indices": true,
+      "zero_area_triangles": 0,
+      "minimum_twice_triangle_area": 4.4930510311637066e-10,
+      "bounds_min": [
+        -0.2830536961555481,
+        0.9303914308547974,
+        -0.18351510167121887
+      ],
+      "bounds_max": [
+        0.2830674946308136,
+        1.8437985181808472,
+        0.18585799634456635
+      ]
+    },
+    {
+      "name": "Hair/Secondary_violet_locks",
+      "vertices": 2512,
+      "triangles": 4456,
+      "finite": true,
+      "valid_indices": true,
+      "zero_area_triangles": 0,
+      "minimum_twice_triangle_area": 4.5324424308272616e-10,
+      "bounds_min": [
+        -0.2572411000728607,
+        0.9508868455886841,
+        -0.1731758415699005
+      ],
+      "bounds_max": [
+        0.2675398290157318,
+        1.8432164192199707,
+        0.18094418942928314
+      ]
+    },
+    {
+      "name": "Hair/Directional_fine_strands",
+      "vertices": 15396,
+      "triangles": 24240,
+      "finite": true,
+      "valid_indices": true,
+      "zero_area_triangles": 0,
+      "minimum_twice_triangle_area": 3.381693905555256e-11,
+      "bounds_min": [
+        -0.282987117767334,
+        0.9304216504096985,
+        -0.1695023477077484
+      ],
+      "bounds_max": [
+        0.28312888741493225,
+        1.835056185722351,
+        0.18323978781700134
+      ]
+    },
+    {
+      "name": "Hair/Subtle_strand_variation",
+      "vertices": 62204,
+      "triangles": 97936,
+      "finite": true,
+      "valid_indices": true,
+      "zero_area_triangles": 0,
+      "minimum_twice_triangle_area": 3.27343832168175e-11,
+      "bounds_min": [
+        -0.2831217050552368,
+        0.9304211139678955,
+        -0.16973453760147095
+      ],
+      "bounds_max": [
+        0.2779226303100586,
+        1.8356456756591797,
+        0.18272645771503448
+      ]
+    },
+    {
+      "name": "Hair/Flyaway_silhouette",
+      "vertices": 5160,
+      "triangles": 8160,
+      "finite": true,
+      "valid_indices": true,
+      "zero_area_triangles": 0,
+      "minimum_twice_triangle_area": 1.902100304303479e-10,
+      "bounds_min": [
+        -0.3010137975215912,
+        1.0262740850448608,
+        -0.004906916990876198
+      ],
+      "bounds_max": [
+        0.30101466178894043,
+        1.7671024799346924,
+        0.1870155930519104
+      ]
+    }
+  ],
+  "visual_review_status": "pending_integrated_render",
+  "limitations": [
+    "Hidden hair arrangement is inferred from one cropped front illustration.",
+    "The updated geometry has passed mesh validity checks, but has not yet been reviewed in an integrated render.",
+    "No claim of ultra-realistic fidelity; counts do not certify likeness."
+  ]
+}

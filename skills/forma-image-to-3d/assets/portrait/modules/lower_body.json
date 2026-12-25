@@ -1,0 +1,293 @@
+{
+  "component": "lower_body",
+  "task": "Complete the cropped character with inferred floor-length satin gown, pelvis and anatomical legs, pointed closed pumps, and actual heels",
+  "implementation": "Python standard library + NumPy only; authored section meshes and thick cloth shell with nonuniform folds",
+  "code_file": "lower_body.py",
+  "code_sha256": "c3d164c06e54d5c3169544870d85f120140370a248d6ab4da2bc33191ab13eab",
+  "input_image": "IMG_1116.jpeg",
+  "reference_sha256": "bdd253fc7335d01bd4d23d83c572a79743e7cdd56d3ef0ee1e592da8269ddad6",
+  "coordinates": {
+    "up": "+Y",
+    "front": "+Z",
+    "units": "metres"
+  },
+  "observed": [
+    "Existing black satin, elegant formal styling, source does not show lower body"
+  ],
+  "inferred": [
+    "All lower-body dimensions, stance, anatomy, skirt length, moderate lower-calf slit, hem shape, shoes and heel construction"
+  ],
+  "dependencies": {
+    "garment.py": "39675791fc154ecd71c86347b70a7ae75299bf29faed082fc6addcd2a8fc2a62",
+    "surface_helpers": [
+      "garment._ring_point(a,y)",
+      "garment.torso_radii(y)",
+      "garment.garment_front_surface(x,y)"
+    ]
+  },
+  "materials": [
+    "skin",
+    "dress",
+    "satin_seam"
+  ],
+  "new_materials": [],
+  "bones": [
+    "pelvis",
+    "thigh_L",
+    "thigh_R",
+    "foot_L",
+    "foot_R"
+  ],
+  "optional_blend_bones": [
+    "calf_L",
+    "calf_R"
+  ],
+  "integration_anchors": {
+    "upper_gown_y": 0.895,
+    "bodice_crop_y": 0.88,
+    "bodice_overlap_m": 0.015,
+    "pelvis_top_y": 0.94,
+    "hips": [
+      [
+        -0.083,
+        0.825,
+        0
+      ],
+      [
+        0.083,
+        0.825,
+        0
+      ]
+    ],
+    "knees": [
+      [
+        -0.072,
+        0.48,
+        0.016
+      ],
+      [
+        0.072,
+        0.48,
+        0.016
+      ]
+    ],
+    "ankles": [
+      [
+        -0.079,
+        0.115,
+        0
+      ],
+      [
+        0.079,
+        0.115,
+        0
+      ]
+    ],
+    "heel_ground_y": 0.0,
+    "gown_slit_top_y": 0.405
+  },
+  "mesh_statistics": {
+    "mesh_count": 8,
+    "vertices": 33068,
+    "triangles": 66108,
+    "degenerate_triangles": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0
+  },
+  "verification": {
+    "command": "python assets/portrait/modules/lower_body.py",
+    "executed": "lower_body.selftest()",
+    "finite": true,
+    "indexed": true,
+    "closed_by_edge_incidence": true,
+    "all_signed_volumes_positive": true,
+    "uv_present": true,
+    "visual_likeness_verified": false,
+    "photorealism_verified": false,
+    "self_intersection_test": false
+  },
+  "limitations": [
+    "No source evidence below the portrait crop; coherent design completion only",
+    "Hidden pelvis and legs overlap inside the gown; these meshes are attached parts of the same character, not a second subject",
+    "Deformation and skirt collision not simulated; root integrator may add smooth leg weights",
+    "Visual integration awaits separate root rasterizer review"
+  ],
+  "meshes": [
+    {
+      "name": "LowerBody/Inferred_Satin_Gown_Closed_Thickness",
+      "vertices": 19502,
+      "triangles": 39004,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "signed_volume": 0.0016378059420085744,
+      "bounds": [
+        [
+          -0.23587703704833984,
+          0.06873193383216858,
+          -0.15448619425296783
+        ],
+        [
+          0.24202083051204681,
+          0.8949999809265137,
+          0.1549609899520874
+        ]
+      ],
+      "bone": "pelvis"
+    },
+    {
+      "name": "LowerBody/Inferred_Pelvis_Under_Gown",
+      "vertices": 1346,
+      "triangles": 2688,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "signed_volume": 0.011676033510480369,
+      "bounds": [
+        [
+          -0.1696668416261673,
+          0.7149999737739563,
+          -0.12440619617700577
+        ],
+        [
+          0.1696668416261673,
+          0.9399999976158142,
+          0.11849062889814377
+        ]
+      ],
+      "bone": "pelvis"
+    },
+    {
+      "name": "LowerBody/Inferred_Leg_L",
+      "vertices": 3170,
+      "triangles": 6336,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "signed_volume": 0.005517058195901457,
+      "bounds": [
+        [
+          -0.15600000321865082,
+          0.10199999809265137,
+          -0.07000000029802322
+        ],
+        [
+          -0.009999999776482582,
+          0.824999988079071,
+          0.07000000029802322
+        ]
+      ],
+      "bone": "thigh_L"
+    },
+    {
+      "name": "LowerBody/Inferred_Pointed_Satin_Shoe_L",
+      "vertices": 2554,
+      "triangles": 5104,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "signed_volume": 0.0007845633178719668,
+      "bounds": [
+        [
+          -0.12051437795162201,
+          0.0010000000474974513,
+          -0.0689999982714653
+        ],
+        [
+          -0.037485625594854355,
+          0.127862349152565,
+          0.1940000057220459
+        ]
+      ],
+      "bone": "foot_L"
+    },
+    {
+      "name": "LowerBody/Inferred_Sculpted_Heel_L",
+      "vertices": 386,
+      "triangles": 768,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "signed_volume": 2.0696629696434986e-05,
+      "bounds": [
+        [
+          -0.09799999743700027,
+          0.0,
+          -0.061000000685453415
+        ],
+        [
+          -0.05999999865889549,
+          0.07699999958276749,
+          -0.023000000044703484
+        ]
+      ],
+      "bone": "foot_L"
+    },
+    {
+      "name": "LowerBody/Inferred_Leg_R",
+      "vertices": 3170,
+      "triangles": 6336,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "signed_volume": 0.005517058195910106,
+      "bounds": [
+        [
+          0.009999999776482582,
+          0.10199999809265137,
+          -0.07000000029802322
+        ],
+        [
+          0.15600000321865082,
+          0.824999988079071,
+          0.07000000029802322
+        ]
+      ],
+      "bone": "thigh_R"
+    },
+    {
+      "name": "LowerBody/Inferred_Pointed_Satin_Shoe_R",
+      "vertices": 2554,
+      "triangles": 5104,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "signed_volume": 0.0007845633178881613,
+      "bounds": [
+        [
+          0.037485625594854355,
+          0.0010000000474974513,
+          -0.0689999982714653
+        ],
+        [
+          0.12051437795162201,
+          0.127862349152565,
+          0.1940000057220459
+        ]
+      ],
+      "bone": "foot_R"
+    },
+    {
+      "name": "LowerBody/Inferred_Sculpted_Heel_R",
+      "vertices": 386,
+      "triangles": 768,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "signed_volume": 2.0696629696435006e-05,
+      "bounds": [
+        [
+          0.05999999865889549,
+          0.0,
+          -0.061000000685453415
+        ],
+        [
+          0.09799999743700027,
+          0.07699999958276749,
+          -0.023000000044703484
+        ]
+      ],
+      "bone": "foot_R"
+    }
+  ]
+}

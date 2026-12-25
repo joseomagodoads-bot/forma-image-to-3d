@@ -1,0 +1,220 @@
+{
+  "ok": true,
+  "warnings": [
+    "Joints without direct vertex influence are listed under geometry."
+  ],
+  "sha256": "25c103e3427839b0018c022192f2f85aa282c6578bea2a4918be46e9a52ff0bd",
+  "rig": {
+    "joints": 20,
+    "links": 19,
+    "shortest_link_m": 0.09401844012081718,
+    "bind_max_error": 3.71768520412985e-08
+  },
+  "materials": {
+    "count": 30,
+    "images_decoded": 21,
+    "images_referenced": 21,
+    "transparent": {}
+  },
+  "geometry": {
+    "vertices": 529207,
+    "triangles": 968237,
+    "zero_area": 0,
+    "uv_collapsed": 0,
+    "mapped_uv_collapsed": 0,
+    "uv_outside_unit": 14298,
+    "mixed_weights": 99539,
+    "mapped_triangles": 417236,
+    "mapped_uv_outside_unit": 6588,
+    "meshes": 330,
+    "normal_length_max_error": 5.960464477539063e-08,
+    "weight_sum_max_error": 3.5099219530820847e-08,
+    "unweighted_joints": [
+      "root"
+    ],
+    "bounds_m": [
+      [
+        -0.2855939567089081,
+        0.0,
+        -0.2084157019853592
+      ],
+      [
+        0.2673965096473694,
+        1.82529616355896,
+        0.31693801283836365
+      ]
+    ],
+    "uv_bounds": [
+      [
+        -3.457124948501587,
+        -2.9600284099578857
+      ],
+      [
+        3.5582046508789062,
+        3.5521240234375
+      ]
+    ],
+    "zero_area_and_collapsed_uv_by_mesh": {},
+    "mapped_uv_outside_by_material": {
+      "hair": 3392,
+      "navy": 116,
+      "yellow": 262,
+      "hair_dark": 1780,
+      "hair_mid": 900,
+      "hair_light": 138
+    },
+    "default_repeat_sampler": true
+  },
+  "ground": {
+    "Sandal_sole_L": {
+      "minimum_y_m": 0.0,
+      "within_0.5mm": 956,
+      "heel_minimum_y_m": 0.0,
+      "toe_minimum_y_m": 0.0
+    },
+    "Sandal_sole_R": {
+      "minimum_y_m": 0.0,
+      "within_0.5mm": 242,
+      "heel_minimum_y_m": 0.10016830265522003,
+      "toe_minimum_y_m": 0.0
+    }
+  },
+  "elbows": {
+    "L": {
+      "local_x_degrees": [
+        0,
+        -2,
+        -4,
+        -6,
+        -8,
+        -6,
+        -4,
+        -2,
+        0,
+        2,
+        4,
+        6,
+        8,
+        6,
+        4,
+        2,
+        0
+      ],
+      "affected_meshes": 13,
+      "hand_displacement_m": 0.04478134831948151,
+      "peak_step_m": 0.013514000751439777,
+      "arm_sleeve_max_relative_edge_change_over_10um": 0.07565044031124823,
+      "edge_change_by_mesh": {
+        "Arm_L": 0.07565044031124823,
+        "Set_in_sleeve_L": 0.0,
+        "Forest_folded_cuff_L": 0.0
+      },
+      "arm_edges_by_degrees": {
+        "-8": {
+          "edges": 21630,
+          "above_30_percent": 0,
+          "relative_change_p95": 0.02331957124211111,
+          "max_relative_change": 0.07343997867121943,
+          "peak_edge_at_rest_mm": 4.672108359071489,
+          "peak_edge_in_pose_mm": 5.015227897311326
+        },
+        "8": {
+          "edges": 21630,
+          "above_30_percent": 0,
+          "relative_change_p95": 0.02390693306687184,
+          "max_relative_change": 0.07565044031124823,
+          "peak_edge_at_rest_mm": 4.676579552694638,
+          "peak_edge_in_pose_mm": 4.322794250382708
+        }
+      },
+      "pivot_drift_m": 0.0,
+      "bone_length_error_m": 5.551115123125783e-17,
+      "rest_vs_source_m": 7.15691589080639e-08,
+      "return_vs_rest_m": 0.0,
+      "shoulder_drift_m": 0.0,
+      "hand_max_rigid_error_m": 3.3052043953577523e-08,
+      "hand_weighted_vertices_by_mesh": {
+        "Relaxed_palm": 4271,
+        "Relaxed_index": 1910,
+        "Relaxed_index_nail": 1085,
+        "Relaxed_middle": 1910,
+        "Relaxed_middle_nail": 1085,
+        "Relaxed_ring": 1910,
+        "Relaxed_ring_nail": 1085,
+        "Relaxed_little": 1910,
+        "Relaxed_little_nail": 1085,
+        "Relaxed_thumb": 1910,
+        "Relaxed_thumb_nail": 1085
+      },
+      "hand_missing": []
+    },
+    "R": {
+      "local_x_degrees": [
+        0,
+        -2,
+        -4,
+        -6,
+        -8,
+        -6,
+        -4,
+        -2,
+        0,
+        2,
+        4,
+        6,
+        8,
+        6,
+        4,
+        2,
+        0
+      ],
+      "affected_meshes": 13,
+      "hand_displacement_m": 0.03692043152479434,
+      "peak_step_m": 0.01080084838759603,
+      "arm_sleeve_max_relative_edge_change_over_10um": 0.12356842188100825,
+      "edge_change_by_mesh": {
+        "Arm_R": 0.12356842188100825,
+        "Set_in_sleeve_R": 0.0,
+        "Forest_folded_cuff_R": 0.0
+      },
+      "arm_edges_by_degrees": {
+        "-8": {
+          "edges": 20616,
+          "above_30_percent": 0,
+          "relative_change_p95": 0.0449267307740904,
+          "max_relative_change": 0.12002695890294612,
+          "peak_edge_at_rest_mm": 2.9046913566309027,
+          "peak_edge_in_pose_mm": 2.5560500865428226
+        },
+        "8": {
+          "edges": 20616,
+          "above_30_percent": 0,
+          "relative_change_p95": 0.051222104153487324,
+          "max_relative_change": 0.12356842188100825,
+          "peak_edge_at_rest_mm": 2.9141443748126448,
+          "peak_edge_in_pose_mm": 3.2742405963416608
+        }
+      },
+      "pivot_drift_m": 0.0,
+      "bone_length_error_m": 1.1102230246251565e-16,
+      "rest_vs_source_m": 6.589039457802628e-08,
+      "return_vs_rest_m": 0.0,
+      "shoulder_drift_m": 0.0,
+      "hand_max_rigid_error_m": 5.057547522198444e-08,
+      "hand_weighted_vertices_by_mesh": {
+        "Raised_palm": 4077,
+        "Raised_Index": 1359,
+        "Raised_Index_nail": 423,
+        "Raised_Middle": 1359,
+        "Raised_Middle_nail": 421,
+        "Raised_Ring": 1359,
+        "Raised_Ring_nail": 421,
+        "Raised_Little": 1359,
+        "Raised_Little_nail": 421,
+        "Raised_Thumb": 1359,
+        "Raised_Thumb_nail": 421
+      },
+      "hand_missing": []
+    }
+  }
+}

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.glb binary
+*.gif binary
+*.mp4 binary
+viewer/index.html -diff
+portable/brazil_10.py linguist-generated=true

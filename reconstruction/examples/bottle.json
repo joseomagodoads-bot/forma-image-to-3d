@@ -1,0 +1,51 @@
+{
+  "category": "object",
+  "size": [
+    600,
+    600
+  ],
+  "reference_sha256": "052ffdcc3f9af8b25e707aaacbf9d61b44ee01dbaff27a5e6357c21481b14d39",
+  "method": "turned",
+  "camera": {
+    "cx": 300,
+    "floor": 558,
+    "pitch": 0,
+    "scale": 0.0036
+  },
+  "anchors": {
+    "south": [
+      300,
+      542,
+      0
+    ],
+    "north": [
+      300,
+      162,
+      0
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "role": "volume",
+      "box": [
+        20,
+        20,
+        582,
+        582
+      ],
+      "anchors": [
+        "south",
+        "north"
+      ],
+      "sample": [
+        300,
+        244
+      ],
+      "profiles": [],
+      "test": "Narrow neck",
+      "hidden": "The assumed rear profile is rounded.",
+      "parent": null
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "component": "continuous_body",
+  "state": "implemented",
+  "task": "Construct seamless shoulders, neck, torso and upper arms through original implicit surface and handwritten marching tetrahedra",
+  "implementation": "pure Python math and numpy; no modeler, geometry library, renderer service or API",
+  "source_artifact": "body.py",
+  "source_sha256": "a9b247fb85d81a529f6e223d9ca9c4aaeddb14606c1a5eb010da622ff449b905",
+  "replaces": [
+    "Body/Shoulders_Clavicles_Torso",
+    "Body/UpperArm_L",
+    "Body/UpperArm_R",
+    "Anatomy/Neck_Continuous_Profile"
+  ],
+  "validation": {
+    "meshes": 1,
+    "vertices": 47794,
+    "triangles": 95584,
+    "finite_vertices": true,
+    "finite_normals": true,
+    "valid_indices": true,
+    "degenerate_triangles": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "seconds": 0.953,
+    "garment_context_preserves_skin": true,
+    "surface_query_samples": 7649,
+    "surface_query_max_field_residual": 9.831553649781625e-10
+  },
+  "coordinates": "Y up,+Z front,metres",
+  "limitations": [
+    "hidden sides/back are inferred",
+    "portrait crop begins at Y=.87",
+    "body uses one chest bone attachment; deformation weights require a rig specialist",
+    "visual likeness remains pending integrated render"
+  ],
+  "visual_review": "Inspected integrated full/FORMA_v3_Preview.png, identified armhole shelves from clothing clamp. This correction passes geometric checks; final integrated visual review is pending parent render.",
+  "revision": "Removed discontinuous clothing clamp; smooth neck centerline and arm taper; exposed body_front_surface for fitting cloth outside continuous skin.",
+  "integration": "Use body_front_surface(x,y) to fit front cloth panels outside skin; do not cut or collapse body vertices at neckline. Remove Anatomy/Neck_Continuous_Profile because this mesh includes the neck."
+}

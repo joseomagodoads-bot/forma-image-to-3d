@@ -1,0 +1,13 @@
+interface:
+  display_name: FORMA 3D
+  short_description: Build 3D objects and characters with local code
+  default_prompt: Use $forma-image-to-3d to analyze the image, plan volumes and layers, build a GLB and inspect views of the exported mesh.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

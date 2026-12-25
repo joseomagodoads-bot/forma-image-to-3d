@@ -1,0 +1,303 @@
+[
+  {
+    "id": "p01_identity",
+    "depends_on": [],
+    "task": "Measure landmarks, tilt, relative distances and differences from the previous version.",
+    "owned_path": "evidence/01.json"
+  },
+  {
+    "id": "p02_proportions",
+    "depends_on": [],
+    "task": "Infer proportions, support, gesture and uncertainty in occluded points.",
+    "owned_path": "evidence/02.json"
+  },
+  {
+    "id": "p03_palette",
+    "depends_on": [],
+    "task": "Sample distinct source regions and separate local color from lighting.",
+    "owned_path": "components/pigment.py"
+  },
+  {
+    "id": "p04_sculpt",
+    "depends_on": [
+      "p01_identity",
+      "p02_proportions"
+    ],
+    "task": "Build a continuous surface for the forehead, skull, eye sockets, cheeks, nose, jaw and chin.",
+    "owned_path": "components/visage.py"
+  },
+  {
+    "id": "p05_eye_contour",
+    "depends_on": [
+      "p04_sculpt"
+    ],
+    "task": "Fit eyelid openings and sclerae into the face.",
+    "owned_path": "components/ocular.py"
+  },
+  {
+    "id": "p06_iris",
+    "depends_on": [
+      "p03_palette",
+      "p05_eye_contour"
+    ],
+    "task": "Map irises, dark rims, pupils, fibers and highlights to the corneas.",
+    "owned_path": "components/prism.py"
+  },
+  {
+    "id": "p07_lashes",
+    "depends_on": [
+      "p05_eye_contour"
+    ],
+    "task": "Shape upper liner, separate lashes and softly curved eyebrows.",
+    "owned_path": "components/liner.py"
+  },
+  {
+    "id": "p08_expression",
+    "depends_on": [
+      "p04_sculpt"
+    ],
+    "task": "Model the mouth and expression. Include an opening only if observed.",
+    "owned_path": "components/expression.py"
+  },
+  {
+    "id": "p09_skin",
+    "depends_on": [
+      "p03_palette",
+      "p04_sculpt"
+    ],
+    "task": "Apply local color variation to skin, under-eye areas and joints.",
+    "owned_path": "components/patina.py"
+  },
+  {
+    "id": "p10_sides",
+    "depends_on": [
+      "p04_sculpt"
+    ],
+    "task": "Model the ears and face profile while preserving adjacent features.",
+    "owned_path": "components/sides.py"
+  },
+  {
+    "id": "p11_skull",
+    "depends_on": [
+      "p04_sculpt"
+    ],
+    "task": "Define upper skull volume and visible hair or head covering.",
+    "owned_path": "components/skull.py"
+  },
+  {
+    "id": "p12_forehead",
+    "depends_on": [
+      "p05_eye_contour",
+      "p11_skull"
+    ],
+    "task": "Shape the transition from forehead to crown and preserve eye visibility.",
+    "owned_path": "components/forehead.py"
+  },
+  {
+    "id": "p13_nape",
+    "depends_on": [
+      "p11_skull"
+    ],
+    "task": "Join the crown, nape and rear volume from observed or inferred shapes.",
+    "owned_path": "components/nape.py"
+  },
+  {
+    "id": "p14_framing",
+    "depends_on": [
+      "p10_sides",
+      "p12_forehead"
+    ],
+    "task": "Fit face-framing elements and the shoulder transition.",
+    "owned_path": "components/framing.py"
+  },
+  {
+    "id": "p15_torso",
+    "depends_on": [
+      "p02_proportions",
+      "p04_sculpt"
+    ],
+    "task": "Model continuous surfaces from the neck, collarbones and shoulders to the waist.",
+    "owned_path": "components/torso.py"
+  },
+  {
+    "id": "p16_arms",
+    "depends_on": [
+      "p02_proportions"
+    ],
+    "task": "Model arms, elbows and wrists in the measured pose. Expose attachment surfaces.",
+    "owned_path": "components/arms.py"
+  },
+  {
+    "id": "p17_hands",
+    "depends_on": [
+      "p02_proportions"
+    ],
+    "task": "Articulate both hands, each with five digits and nail beds.",
+    "owned_path": "components/hands_v4.py"
+  },
+  {
+    "id": "p18_upper_garment",
+    "depends_on": [
+      "p15_torso"
+    ],
+    "task": "Reconstruct the cut, thickness, openings and support of the upper garment.",
+    "owned_path": "components/upper_garment.py"
+  },
+  {
+    "id": "p19_lower_garment",
+    "depends_on": [
+      "p15_torso"
+    ],
+    "task": "Fit the lower garment to the source outline and joints.",
+    "owned_path": "components/lower_garment.py"
+  },
+  {
+    "id": "p20_legs",
+    "depends_on": [
+      "p02_proportions"
+    ],
+    "task": "Match support, hips, knees, legs and ankles to the landmarks.",
+    "owned_path": "components/legs.py"
+  },
+  {
+    "id": "p21_feet",
+    "depends_on": [
+      "p02_proportions"
+    ],
+    "task": "Model visible feet or footwear and check contact points.",
+    "owned_path": "components/feet.py"
+  },
+  {
+    "id": "p22_edges",
+    "depends_on": [
+      "p16_arms"
+    ],
+    "task": "Build the volume and finish of the distinctive garment edges.",
+    "owned_path": "components/edges.py"
+  },
+  {
+    "id": "p23_focal_detail",
+    "depends_on": [
+      "p15_torso"
+    ],
+    "task": "Locate and model the most prominent detail outside the face.",
+    "owned_path": "components/focal_detail.py"
+  },
+  {
+    "id": "p24_connections",
+    "depends_on": [
+      "p18_upper_garment",
+      "p19_lower_garment"
+    ],
+    "task": "Inspect seams, hinges, edges and joins between layers.",
+    "owned_path": "components/connections.py"
+  },
+  {
+    "id": "p25_fine_details",
+    "depends_on": [
+      "p11_skull",
+      "p12_forehead",
+      "p13_nape",
+      "p14_framing"
+    ],
+    "task": "Add visible fine details at the correct scale.",
+    "owned_path": "components/fine_details.py"
+  },
+  {
+    "id": "p26_support",
+    "depends_on": [
+      "p02_proportions"
+    ],
+    "task": "Check support, contact shadows and floor alignment. Omit a base if absent.",
+    "owned_path": "components/support.py"
+  },
+  {
+    "id": "p27_textures",
+    "depends_on": [
+      "p03_palette",
+      "p18_upper_garment",
+      "p19_lower_garment"
+    ],
+    "task": "Match surface microrelief and roughness to the visible materials.",
+    "owned_path": "components/textures.py"
+  },
+  {
+    "id": "p28_structure",
+    "depends_on": [
+      "p01_identity",
+      "p02_proportions"
+    ],
+    "task": "Project the spatial structure into assembly views and check supports.",
+    "owned_path": "components/measure.py"
+  },
+  {
+    "id": "p29_validation",
+    "depends_on": [
+      "p01_identity",
+      "p02_proportions",
+      "p03_palette",
+      "p04_sculpt",
+      "p05_eye_contour",
+      "p06_iris",
+      "p07_lashes",
+      "p08_expression",
+      "p09_skin",
+      "p10_sides",
+      "p11_skull",
+      "p12_forehead",
+      "p13_nape",
+      "p14_framing",
+      "p15_torso",
+      "p16_arms",
+      "p17_hands",
+      "p18_upper_garment",
+      "p19_lower_garment",
+      "p20_legs",
+      "p21_feet",
+      "p22_edges",
+      "p23_focal_detail",
+      "p24_connections",
+      "p25_fine_details",
+      "p26_support",
+      "p27_textures",
+      "p28_structure"
+    ],
+    "task": "Reopen the binary, validate attributes and compare meshes and materials with the render scene.",
+    "owned_path": "evidence/29.json"
+  },
+  {
+    "id": "p30_review",
+    "depends_on": [
+      "p01_identity",
+      "p02_proportions",
+      "p03_palette",
+      "p04_sculpt",
+      "p05_eye_contour",
+      "p06_iris",
+      "p07_lashes",
+      "p08_expression",
+      "p09_skin",
+      "p10_sides",
+      "p11_skull",
+      "p12_forehead",
+      "p13_nape",
+      "p14_framing",
+      "p15_torso",
+      "p16_arms",
+      "p17_hands",
+      "p18_upper_garment",
+      "p19_lower_garment",
+      "p20_legs",
+      "p21_feet",
+      "p22_edges",
+      "p23_focal_detail",
+      "p24_connections",
+      "p25_fine_details",
+      "p26_support",
+      "p27_textures",
+      "p28_structure"
+    ],
+    "task": "Inspect actual views beside the source and document changes and limitations.",
+    "owned_path": "evidence/30.json"
+  }
+]

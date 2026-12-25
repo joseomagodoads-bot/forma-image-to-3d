@@ -1,0 +1,240 @@
+[
+  {
+    "id": "b01_landmarks",
+    "owned_path": "components/measures.json",
+    "task": "Trace the silhouette and record pose and identifying details",
+    "depends_on": []
+  },
+  {
+    "id": "b02_palette",
+    "owned_path": "components/finish.py",
+    "task": "Separate pigment from lighting and sample colors",
+    "depends_on": []
+  },
+  {
+    "id": "b03_skeleton",
+    "owned_path": "components/layout.py",
+    "task": "Place articulated guides and check six projections",
+    "depends_on": []
+  },
+  {
+    "id": "b04_torso",
+    "owned_path": "components/bust.py",
+    "task": "Build the torso and neck",
+    "depends_on": [
+      "b01_landmarks"
+    ]
+  },
+  {
+    "id": "b05_arms",
+    "owned_path": "components/arms.py",
+    "task": "Model arms and elbows",
+    "depends_on": [
+      "b03_skeleton"
+    ]
+  },
+  {
+    "id": "b06_legs",
+    "owned_path": "components/legs.py",
+    "task": "Model crossed legs and knees",
+    "depends_on": [
+      "b03_skeleton"
+    ]
+  },
+  {
+    "id": "b07_jersey",
+    "owned_path": "components/jersey.py",
+    "task": "Shape the collar, folds and hem",
+    "depends_on": [
+      "b04_torso"
+    ]
+  },
+  {
+    "id": "b08_shorts",
+    "owned_path": "components/shorts.py",
+    "task": "Build the shorts, waistband and trim",
+    "depends_on": [
+      "b06_legs"
+    ]
+  },
+  {
+    "id": "b09_feet",
+    "owned_path": "components/feet.py",
+    "task": "Model feet, toes and nail polish",
+    "depends_on": [
+      "b06_legs"
+    ]
+  },
+  {
+    "id": "b10_sleeves",
+    "owned_path": "components/sleeves.py",
+    "task": "Fit the sleeves and piping",
+    "depends_on": [
+      "b05_arms"
+    ]
+  },
+  {
+    "id": "b11_raised_hand",
+    "owned_path": "components/uphand.py",
+    "task": "Pose the raised hand against the hair",
+    "depends_on": [
+      "b05_arms"
+    ]
+  },
+  {
+    "id": "b12_relaxed_hand",
+    "owned_path": "components/downhand.py",
+    "task": "Shape the relaxed hand and nails",
+    "depends_on": [
+      "b05_arms"
+    ]
+  },
+  {
+    "id": "b13_sandals",
+    "owned_path": "components/sandals.py",
+    "task": "Model the straps and soles",
+    "depends_on": [
+      "b09_feet"
+    ]
+  },
+  {
+    "id": "b14_badges",
+    "owned_path": "components/badges.py",
+    "task": "Build the crests, stars and number",
+    "depends_on": [
+      "b07_jersey",
+      "b08_shorts"
+    ]
+  },
+  {
+    "id": "b15_drawstring",
+    "owned_path": "components/drawstring.py",
+    "task": "Add the drawstring and eyelets",
+    "depends_on": [
+      "b08_shorts"
+    ]
+  },
+  {
+    "id": "b16_waves",
+    "owned_path": "components/waves.py",
+    "task": "Shape the waves down the back",
+    "depends_on": [
+      "b01_landmarks"
+    ]
+  },
+  {
+    "id": "b17_bangs",
+    "owned_path": "components/bangs.py",
+    "task": "Place parted bangs and temple locks",
+    "depends_on": [
+      "b01_landmarks"
+    ]
+  },
+  {
+    "id": "b18_curls",
+    "owned_path": "components/tendrils.py",
+    "task": "Add side curls and loose strands",
+    "depends_on": [
+      "b16_waves"
+    ]
+  },
+  {
+    "id": "b19_jewelry",
+    "owned_path": "components/jewels.py",
+    "task": "Add earrings and bracelets",
+    "depends_on": [
+      "b05_arms"
+    ]
+  },
+  {
+    "id": "b20_necklace",
+    "owned_path": "components/chain.py",
+    "task": "Build the chain and pendant",
+    "depends_on": [
+      "b07_jersey"
+    ]
+  },
+  {
+    "id": "b21_irises",
+    "owned_path": "components/prism.py",
+    "task": "Shade the irises and catchlights",
+    "depends_on": [
+      "b02_palette"
+    ]
+  },
+  {
+    "id": "b22_smile",
+    "owned_path": "components/smile.py",
+    "task": "Shape the smile and lips",
+    "depends_on": [
+      "b01_landmarks"
+    ]
+  },
+  {
+    "id": "b23_fabric",
+    "owned_path": "components/weave.py",
+    "task": "Generate knit surface maps",
+    "depends_on": [
+      "b02_palette"
+    ]
+  },
+  {
+    "id": "b24_weights",
+    "owned_path": "components/joint_weights.py",
+    "task": "Assign skin weights to joints",
+    "depends_on": [
+      "b03_skeleton"
+    ]
+  },
+  {
+    "id": "b25_preflight",
+    "owned_path": "components/checkprep.py",
+    "task": "Test image analysis and rejection of incomplete plans",
+    "depends_on": [
+      "b01_landmarks"
+    ]
+  },
+  {
+    "id": "b26_binary",
+    "owned_path": "components/binary.py",
+    "task": "Inspect the binary and rest pose",
+    "depends_on": [
+      "b24_weights"
+    ]
+  },
+  {
+    "id": "b27_profile",
+    "owned_path": "components/profiles.json",
+    "task": "Check ground contact and side profile",
+    "depends_on": [
+      "b13_sandals"
+    ]
+  },
+  {
+    "id": "b28_portrait",
+    "owned_path": "components/face.json",
+    "task": "Inspect face and hair",
+    "depends_on": [
+      "b21_irises",
+      "b22_smile"
+    ]
+  },
+  {
+    "id": "b29_review",
+    "owned_path": "components/visual.json",
+    "task": "Compare the reference and assembly",
+    "depends_on": [
+      "b07_jersey",
+      "b08_shorts",
+      "b16_waves"
+    ]
+  },
+  {
+    "id": "b30_reproduction",
+    "owned_path": "components/repro.py",
+    "task": "Test package reproducibility",
+    "depends_on": [
+      "b26_binary"
+    ]
+  }
+]

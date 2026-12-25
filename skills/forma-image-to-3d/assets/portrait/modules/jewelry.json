@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "component": "jewelry",
+  "state": "implemented",
+  "task": "Model silver and amethyst links, filigree, settings and gemstones from the reference using mathematical surfaces.",
+  "code_file": "assets/portrait/modules/jewelry.py",
+  "code_sha256": "d7a54c5255c8b18e3a6563fc87bb79af2c49ef0c0441159c3821698719249f22",
+  "reference_file": "IMG_1116.jpeg",
+  "reference_sha256": "bdd253fc7335d01bd4d23d83c572a79743e7cdd56d3ef0ee1e592da8269ddad6",
+  "source_inspected": true,
+  "implementation": "Python stdlib math + NumPy, explicit indexed triangles",
+  "dependencies": [
+    "shared Y-up +Z-front metre coordinate contract",
+    "torso section function from coordinator"
+  ],
+  "source_features": [
+    "Fine silver V chain",
+    "Faceted violet pendant",
+    "Long earring with silver decoration and violet stone"
+  ],
+  "inferences": [
+    "Matching earring on the other side",
+    "Back of necklace",
+    "Rear mount surfaces and unseen facets"
+  ],
+  "anchors": {
+    "earring_stud_R": [
+      0.162,
+      1.598,
+      0.084
+    ],
+    "earring_gem_R": [
+      0.166,
+      1.487,
+      0.138
+    ],
+    "necklace_gem": [
+      0,
+      1.126,
+      0.15381474421218938
+    ]
+  },
+  "materials": [
+    "silver",
+    "amethyst",
+    "amethyst_light",
+    "amethyst_dark",
+    "crystal"
+  ],
+  "test_command": "python assets/portrait/modules/jewelry.py",
+  "test_result": {
+    "meshes": 9,
+    "vertices": 18077,
+    "triangles": 33554,
+    "invalid_indices": 0,
+    "nonfinite": 0,
+    "degenerate": 0,
+    "bounds_min": [
+      -0.17382000386714935,
+      1.1128599643707275,
+      -0.058396950364112854
+    ],
+    "bounds_max": [
+      0.17382000386714935,
+      1.602384090423584,
+      0.158357635140419
+    ]
+  },
+  "link_count": 214,
+  "technical_checks": [
+    "finite positions and UVs",
+    "valid indexed triangles",
+    "no zero-area triangles",
+    "positive winding for representative oval-link, bead and tube"
+  ],
+  "review": {
+    "state": "pending_integrated_render",
+    "visual_likeness_verified": false,
+    "photorealism_verified": false
+  },
+  "limitations": [
+    "Opaque faceted stones without simulated refraction.",
+    "Check fit against the hair during integration.",
+    "Links have no dynamic physics simulation."
+  ]
+}

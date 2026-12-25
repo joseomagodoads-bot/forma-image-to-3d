@@ -1,0 +1,251 @@
+{
+  "job_id": "skin_and_fabric_procedural_maps",
+  "status": "implemented",
+  "task": "Author reproducible subtle skin and satin maps with seeded array mathematics, then validate encoded PNGs.",
+  "code_artifact": "scripts/procedural_materials.py",
+  "code_sha256": "f0ff0b15ffd9f75d53cbf64b863d7a43cd46a4499621fb667aaac7678898d2f5",
+  "reference_image": "IMG_1116.jpeg",
+  "reference_sha256": "bdd253fc7335d01bd4d23d83c572a79743e7cdd56d3ef0ee1e592da8269ddad6",
+  "reference_use": "Visual interpretation only. No source pixels are used in any texture.",
+  "implementation": {
+    "method": "Python standard library plus NumPy; own periodic separable Gaussian convolutions, finite differences, analytic weave; Pillow for PNG encoding and validation decoding only.",
+    "entry_point": "generate(output_dir, size=512, seed=1116) -> material-name dictionary",
+    "materials": [
+      "skin",
+      "dress"
+    ],
+    "seed": 1116,
+    "supported_resolutions": [
+      512,
+      1024
+    ],
+    "maps_per_material": [
+      "normal_map",
+      "orm_map",
+      "color_map"
+    ],
+    "skin": "Isotropic coherent stochastic microrelief with sparse shallow pore depressions; no geometry-row dependence and no dark freckle pattern.",
+    "dress": "Subdued analytic warp/weft surface and coherent roughness variation; large folds remain actual garment geometry.",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "integration_contract": {
+    "normal_map": "Absolute PNG path -> material.normalTexture(index, scale=normal_strength); UV0, tangent-space +Y.",
+    "orm_map": "Absolute PNG path -> pbrMetallicRoughness.metallicRoughnessTexture; R=1 occlusion, G=absolute roughness, B=0 metallic. Can reuse in occlusionTexture.",
+    "color_map": "Absolute PNG path -> pbrMetallicRoughness.baseColorTexture; near-white sRGB multiplier preserving existing baseColorFactor and COLOR_0.",
+    "roughness": 1.0,
+    "metallic": 0.0,
+    "normal_strength": {
+      "skin": 0.14,
+      "dress": 0.18
+    },
+    "sampler": "UV0, REPEAT both axes; mipmapping recommended.",
+    "merge": "for name, patch in generate(output / textures).items(): materials[name].update(patch)"
+  },
+  "executed_validation": {
+    "command": "python scripts/procedural_materials.py --output materials_test",
+    "exit_code": 0,
+    "saved_png_dimensions_verified": true,
+    "saved_png_rgb_mode_verified": true,
+    "finite_values_verified": true,
+    "decoded_normal_lengths_within_0_01": true,
+    "normal_positive_z_verified": true,
+    "orm_channel_meanings_verified": true,
+    "color_modulation_low_amplitude_verified": true,
+    "all_six_maps_byte_identical_on_second_seed_1116_run": true,
+    "size_1024_generation_and_decoding_passed": true,
+    "size_1024_test_outputs": "Temporary test directories removed after successful validation",
+    "validation_evidence": "materials_test_validation.json",
+    "png_evidence": {
+      "skin": {
+        "normal": {
+          "file": "materials_test/skin_normal_512.png",
+          "sha256": "c8d876fab4167c9aca6535d0ef8e46fd972602d0872e4c707e93c853cf7847af",
+          "bytes": 501099,
+          "dimensions": [
+            512,
+            512
+          ],
+          "channel_min": [
+            72,
+            72,
+            236
+          ],
+          "channel_max": [
+            185,
+            186,
+            255
+          ],
+          "channel_mean": [
+            127.50075,
+            127.50282,
+            253.05337
+          ],
+          "decoded_length_range": [
+            0.9945874281575929,
+            1.005291650887874
+          ],
+          "effective_tilt_degrees_p99": 2.970968958612559
+        },
+        "orm": {
+          "file": "materials_test/skin_orm_512.png",
+          "sha256": "9ec67d20763f03880751d325ffe770f28883f4598d5cba089edbf571524cca4d",
+          "bytes": 69698,
+          "dimensions": [
+            512,
+            512
+          ],
+          "channel_min": [
+            255,
+            142,
+            0
+          ],
+          "channel_max": [
+            255,
+            154,
+            0
+          ],
+          "channel_mean": [
+            255.0,
+            147.89774,
+            0.0
+          ],
+          "roughness_range": [
+            0.5568627450980392,
+            0.6039215686274509
+          ]
+        },
+        "color": {
+          "file": "materials_test/skin_color_512.png",
+          "sha256": "98801c299e224cd320319dccdc05de6bb4cdc7d64754a138edf6a96d94320d33",
+          "bytes": 21526,
+          "dimensions": [
+            512,
+            512
+          ],
+          "channel_min": [
+            253,
+            252,
+            252
+          ],
+          "channel_max": [
+            254,
+            253,
+            253
+          ],
+          "channel_mean": [
+            253.56071,
+            252.92862,
+            252.5223
+          ]
+        }
+      },
+      "dress": {
+        "normal": {
+          "file": "materials_test/dress_normal_512.png",
+          "sha256": "0297320a2c8746b58d24fa82d520451656d5cdeb3ed822ffa920d63ce7e9b1cf",
+          "bytes": 298935,
+          "dimensions": [
+            512,
+            512
+          ],
+          "channel_min": [
+            84,
+            100,
+            247
+          ],
+          "channel_max": [
+            171,
+            156,
+            255
+          ],
+          "channel_mean": [
+            127.49942,
+            127.50041,
+            251.72067
+          ],
+          "decoded_length_range": [
+            0.9947729595546565,
+            1.0052304580248594
+          ],
+          "effective_tilt_degrees_p99": 3.4833090608612896
+        },
+        "orm": {
+          "file": "materials_test/dress_orm_512.png",
+          "sha256": "5cf2bd4e53990bcfed28958a9da85ced9347d31642454e2adff99d27a340f6a2",
+          "bytes": 62124,
+          "dimensions": [
+            512,
+            512
+          ],
+          "channel_min": [
+            255,
+            82,
+            0
+          ],
+          "channel_max": [
+            255,
+            97,
+            0
+          ],
+          "channel_mean": [
+            255.0,
+            89.24701,
+            0.0
+          ],
+          "roughness_range": [
+            0.3215686274509804,
+            0.3803921568627451
+          ]
+        },
+        "color": {
+          "file": "materials_test/dress_color_512.png",
+          "sha256": "f0ab33b882f15a1a4100688075ffbf91d58652565563fd36ff22f57a166a7843",
+          "bytes": 35464,
+          "dimensions": [
+            512,
+            512
+          ],
+          "channel_min": [
+            251,
+            251,
+            252
+          ],
+          "channel_max": [
+            253,
+            253,
+            254
+          ],
+          "channel_mean": [
+            252.16893,
+            252.16893,
+            252.89018
+          ]
+        }
+      }
+    }
+  },
+  "dependencies": [
+    "Python standard library",
+    "NumPy",
+    "Pillow for image encoding/decoding",
+    "GLB writer color/ORM texture slots provided by coordinator"
+  ],
+  "observed": [
+    "Smooth stylized complexion",
+    "Dark fine-fabric dress"
+  ],
+  "inferred": [
+    "Skin pore distribution",
+    "Satin weave dimensions and roughness response"
+  ],
+  "integration_status": "Pending coordinator embedding and renderer sampling; this receipt asserts implemented maps and local validation only.",
+  "visual_likeness_verified": false,
+  "photorealism_verified": false,
+  "limitations": [
+    "Microtexture does not correct facial proportions, silhouette, or lighting.",
+    "No measured physical skin response or full subsurface simulation is claimed.",
+    "A single image does not determine exact skin pore topology or hidden fabric weave."
+  ]
+}

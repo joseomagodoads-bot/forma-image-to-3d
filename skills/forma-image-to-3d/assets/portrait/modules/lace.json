@@ -1,0 +1,89 @@
+{
+  "component": "lace",
+  "task": "Implement true open-work floral shoulder lace as mathematical thread tubes, with no external modeler or image pattern",
+  "implementation": "Python standard library and NumPy; hand-authored curve samples and triangle connectivity",
+  "code_file": "lace.py",
+  "code_sha256": "a124291a4a9f46253e575a308dc504f21fb32730546a51648ccb5c50b1903444",
+  "reference_file": "IMG_1116.jpeg",
+  "reference_sha256": "bdd253fc7335d01bd4d23d83c572a79743e7cdd56d3ef0ee1e592da8269ddad6",
+  "dependencies": {
+    "garment.py": "39675791fc154ecd71c86347b70a7ae75299bf29faed082fc6addcd2a8fc2a62"
+  },
+  "coordinates": {
+    "up": "+Y",
+    "front": "+Z",
+    "units": "metres"
+  },
+  "observed": [
+    "Black lace bands on upper arms below thin dress straps",
+    "Repeating floral motifs and visible skin between threadwork"
+  ],
+  "inferred": [
+    "Exact knit structure",
+    "Neutral upright band curvature",
+    "Hidden continuation at shoulder sides"
+  ],
+  "materials": {
+    "lace": {
+      "suggested_hex": "#12101a",
+      "roughness": 0.65,
+      "metallic": 0
+    }
+  },
+  "mesh_statistics": {
+    "meshes": 2,
+    "vertices": 28048,
+    "triangles": 55480,
+    "thread_components": 314,
+    "degenerate_triangles": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0
+  },
+  "geometry": {
+    "motifs_per_shoulder": 10,
+    "petals_per_flower": 5,
+    "thread_radius_range_metres": [
+      0.00033,
+      0.0005
+    ],
+    "band_width_metres": 0.029,
+    "empty_apertures": true,
+    "opaque_filler_faces": false
+  },
+  "verification": {
+    "executed": "lace.selftest()",
+    "finite_positions": true,
+    "indexed_faces": true,
+    "closed_each_thread": true,
+    "outward_winding": true,
+    "visual_likeness_verified": false,
+    "photorealism_verified": false
+  },
+  "limits": [
+    "Threads intersect at woven junctions; not a fused watertight print solid",
+    "Band placement follows garment anchors and requires root integrated skin-intersection check",
+    "Fine fibres may need supersampling for antialiasing in small previews"
+  ],
+  "meshes": [
+    {
+      "name": "Lace/Floral_Shoulder_L",
+      "vertices": 14024,
+      "triangles": 27740,
+      "minimum_double_area": 9.371372359752952e-08,
+      "closed_thread_components": 157,
+      "signed_volume": 1.2778928596567058e-06,
+      "open_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Lace/Floral_Shoulder_R",
+      "vertices": 14024,
+      "triangles": 27740,
+      "minimum_double_area": 9.371389738974136e-08,
+      "closed_thread_components": 157,
+      "signed_volume": 1.2861766592133504e-06,
+      "open_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  ]
+}

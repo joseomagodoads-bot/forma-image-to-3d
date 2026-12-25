@@ -1,0 +1,189 @@
+{
+  "agent_role": "facial_anatomy",
+  "implementation": "pure Python analytical mesh generation",
+  "input_reference": "IMG_1116.jpeg",
+  "source_features": [
+    "Narrow feminine jaw and chin",
+    "Large almond eye layout",
+    "Subtle nose",
+    "Visible ear anatomy"
+  ],
+  "inferred": [
+    "Hidden skull depth",
+    "Opposite ear",
+    "Neutral frontal anatomical view"
+  ],
+  "exports": [
+    "build(ctx)",
+    "face_surface(x,y)",
+    "eye_opening(x,y)",
+    "anchor_contract()"
+  ],
+  "material_keys": [
+    "skin",
+    "skin_shadow"
+  ],
+  "coordinates": "Y up, +Z face forward, metres",
+  "anchors": {
+    "coordinates": "Y_UP_Z_FRONT",
+    "head_chin": [
+      0,
+      1.435,
+      0.047
+    ],
+    "head_crown": [
+      0,
+      1.825,
+      -0.003
+    ],
+    "eyes": [
+      [
+        -0.064,
+        1.646,
+        0.11
+      ],
+      [
+        0.064,
+        1.646,
+        0.11
+      ]
+    ],
+    "eye_radius": 0.033,
+    "eye_half_width": 0.031,
+    "eye_upper_height": 0.0115,
+    "eye_lower_height": 0.0085,
+    "eye_corner_rise_per_horizontal": 0.065,
+    "lips_center": [
+      0,
+      1.522,
+      0.12765389119056542
+    ],
+    "lips_half_width": 0.033,
+    "nose_tip": [
+      0,
+      1.582,
+      0.16410451799245995
+    ],
+    "notes": "All hidden geometry is inferred from the supplied portrait."
+  },
+  "tests": {
+    "executed": "python anatomy.py plus NumPy finite, index and triangle-area checks on all actual build() output",
+    "finite_vertices": true,
+    "indices_in_range": true,
+    "minimum_double_area_positive": true,
+    "visual_acceptance": false
+  },
+  "meshes": [
+    {
+      "name": "Anatomy/Head_Integrated_Sculpt",
+      "vertices": 46082,
+      "triangles": 91240,
+      "volume_signed": 0.016735593953513123,
+      "min_triangle_double_area": 9.096244539677023e-08
+    },
+    {
+      "name": "Anatomy/Neck_Continuous_Profile",
+      "vertices": 3242,
+      "triangles": 6480,
+      "volume_signed": 0.0023181536933132908,
+      "min_triangle_double_area": 2.3061402221070803e-05
+    },
+    {
+      "name": "Anatomy/Ear_Pinna_L",
+      "vertices": 1088,
+      "triangles": 2048,
+      "volume_signed": 0.0001673958891794233,
+      "min_triangle_double_area": 1.1505246836092596e-07
+    },
+    {
+      "name": "Anatomy/Ear_Helix_-1",
+      "vertices": 596,
+      "triangles": 1188,
+      "volume_signed": 5.690709835026839e-06,
+      "min_triangle_double_area": 3.065799060311607e-06
+    },
+    {
+      "name": "Anatomy/Ear_Antihelix_-1",
+      "vertices": 322,
+      "triangles": 640,
+      "volume_signed": 1.2378079383823905e-06,
+      "min_triangle_double_area": 1.6749550596494068e-06
+    },
+    {
+      "name": "Anatomy/Ear_Lobule_-1",
+      "vertices": 98,
+      "triangles": 192,
+      "volume_signed": 5.281965153367304e-06,
+      "min_triangle_double_area": 2.3293577135485855e-06
+    },
+    {
+      "name": "Anatomy/Ear_Pinna_R",
+      "vertices": 1088,
+      "triangles": 2048,
+      "volume_signed": 0.00016739588917942278,
+      "min_triangle_double_area": 1.1505246836092596e-07
+    },
+    {
+      "name": "Anatomy/Ear_Helix_1",
+      "vertices": 596,
+      "triangles": 1188,
+      "volume_signed": 5.683279101377496e-06,
+      "min_triangle_double_area": 3.063841242953908e-06
+    },
+    {
+      "name": "Anatomy/Ear_Antihelix_1",
+      "vertices": 322,
+      "triangles": 640,
+      "volume_signed": 1.2378079383835177e-06,
+      "min_triangle_double_area": 1.674941334774129e-06
+    },
+    {
+      "name": "Anatomy/Ear_Lobule_1",
+      "vertices": 98,
+      "triangles": 192,
+      "volume_signed": 5.281965153367376e-06,
+      "min_triangle_double_area": 2.3293577135485855e-06
+    },
+    {
+      "name": "Anatomy/Nostril_Recess_-1",
+      "vertices": 29,
+      "triangles": 28,
+      "volume_signed": -5.28732604786222e-06,
+      "min_triangle_double_area": 1.1007908631373474e-06
+    },
+    {
+      "name": "Anatomy/Nostril_Recess_1",
+      "vertices": 29,
+      "triangles": 28,
+      "volume_signed": -5.287326047862218e-06,
+      "min_triangle_double_area": 1.1007908631373474e-06
+    }
+  ],
+  "quality_status": "geometry_validated_updated_visual_review_pending",
+  "limitations": [
+    "Single portrait does not determine back of skull",
+    "Stylized sculpt, not measured likeness or certified ultrarealism",
+    "Eye apertures are open by design until lids and eyes are integrated",
+    "Neck is a separate overlapping volume for rig-friendly assembly",
+    "No photograph is mapped to the head"
+  ],
+  "task": "Facial proportion and orbital integration correction from actual visual review",
+  "status": "implemented",
+  "code_artifact": "anatomy.py",
+  "code_sha256": "4fa790cfcebf0a3f4875278d199866c0e7919f97104b1d02bb4f3525d0a45937",
+  "visual_review": "Reference and previous render inspected; updated integrated render still pending",
+  "photorealism_verified": false,
+  "changes": [
+    "Nose frontal projection at the tip anchor reduced from Z0.19726 m to Z0.16410 m by reshaping the continuous bridge, tip, alae, nostrils and columella.",
+    "Lower facial silhouette narrowed progressively at chin, mandible and cheeks without moving neck, ears, or body anchors.",
+    "Removed annular orbital surface blend that created a raised dark lower-eye ring; replaced it with a broad smooth orbital volume.",
+    "Coordinated with the eye module: centers Z0.110, radius0.033, aperture half width0.031, upper0.0115, lower0.0085, corner slope0.065.",
+    "Reduced overly round cheek/chin relief and increased smooth face sampling."
+  ],
+  "dependencies": [
+    "NumPy",
+    "Python standard library",
+    "eyes.py aperture agreement with eye module",
+    "lips.py calls face_surface"
+  ]
+}
