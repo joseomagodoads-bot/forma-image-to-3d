@@ -21,7 +21,7 @@ The model supplies visual interpretation. The local scripts carry out the measur
 For a single isolated object on transparent or uniform background, run the following from the repository root. Remove `--render` to skip C++ compilation.
 
 ```sh
-python skills/forma-image-to-3d/scripts/reconstruct.py --image objects/bottle/input.png --form turned --out bottle-study --render
+python skills/forma-image-to-3d/scripts/reconstruct.py --subject-category object --image objects/bottle/input.png --form turned --out bottle-study --render
 ```
 
 First run `python reconstruction/build.py --examples --out objects`. The three example plans illustrate different construction choices. To build only the apple, use its matching input and plan.

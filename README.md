@@ -25,6 +25,6 @@ The layered result uses a weighted skeleton in the reference pose and separate s
 python reconstruction/build.py --out brazil-10
 ```
 
-In the verified build, `brazil-10/model.glb` matched the original GLB byte for byte. Other environments may produce different hashes; see the validation notes.
+The baseline build matched the original GLB byte for byte. The fidelity revision changes surface materials and hair details without changing the mesh or triangle counts, so it intentionally produces a new hash. Gallery comparisons on this page document the baseline. See the validation notes.
 
 Start with [usage](docs/usage.md), [the reconstruction source](reconstruction/), or [the skill](skills/forma-image-to-3d/).

@@ -11,11 +11,17 @@ Follow the [visual reading guide](references/reading.md). Identify the original 
 
 Use `scripts/compile_reading.py` for profiles defined in JSON and simple isolated shapes. Detailed articulated subjects require dedicated modules. Supply a validated context via `visual_plan` in the manifest, or use `preflight.prepare` and `check_modules` in the project runner. Show an intermediate preview during a long build and identify unfinished regions.
 
+## Compound-subject fidelity gate
+
+Declare the subject category when using the isolated-volume CLI. Do not use its single volume as the finished result for a person, creature or other compound subject. If needed, an explicit `--draft-only` run is useful to diagnose a silhouette, not to validate the garment, face or rear. Use the visual plan and separate authored geometry instead. A black number or smile is surface detail, not a hole. Preserve true open spaces rather than filling all enclosed pixels.
+
+Compare with the source at a fixed camera and scale. Include a close-up of important landmarks, a neutral clay view and an independently rendered side/rear view of the same exported geometry. Label unseen surfaces as inferred. Do not use outline overlap as the only acceptance check.
+
 ## Select the construction method
 
 Read [adaptive reconstruction](references/adaptive.md). Start from the current input and define a visible failure condition. If a screenshot shows a previous defect, retrieve the original reference and use the screenshot to diagnose the discrepancy. The host interprets the scene and chooses a method. The local scripts perform the calculations.
 
-- For isolated objects use `python scripts/reconstruct.py --image input.png --out trial --render`. The default infers organic volume from inscribed spheres. Choose `--form turned` for a closed body of revolution or `--form hollow` for an open vessel with walls and a floor. Check the top and openings.
+- For isolated objects use `python scripts/reconstruct.py --subject-category object --image input.png --out trial --render`. The default infers organic volume from inscribed spheres. Choose `--form turned` for a closed body of revolution or `--form hollow` for an open vessel with walls and a floor. Check the top and openings.
 - For assemblies, characters, animals and scenes, separate regions, calibrate views and program the surfaces and their connections. Use `scripts/reference.py` for coordinate conversions and silhouette checks. Follow the [runtime guide](references/runtime.md). Build in stages until the subject-specific structure is present.
 - Use `scripts/studio_build.py` only to reproduce the historical V4 example. A different input requires new measurements and construction. Verify source identity before applying finishes.
 

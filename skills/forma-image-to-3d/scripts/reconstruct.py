@@ -60,7 +60,13 @@ def palette(im,fg,w,h,box,xy,z,smooth_rows=False):
     return np.clip((c*(1-rear)+unseen*rear)**.88,0,1)
 
 def recover(image,dest,*,mask=None,side=None,samples=156,depth=1.,roughness=.43,
-            metallic=0.,form='medial',tolerance=None,render=False,program=None):
+            metallic=0.,form='medial',tolerance=None,render=False,program=None,
+            subject_category='object',draft_only=False):
+    if subject_category not in {'object','portrait','creature','subject'}:
+        raise ValueError('Unknown subject category.')
+    if subject_category != 'object' and not draft_only:
+        raise ValueError('Compound subject: use the layered visual plan and geometry modules. '
+                         'Use --draft-only only for a silhouette diagnostic.')
     dest=Path(dest);dest.mkdir(parents=True,exist_ok=True)
     if not 48<=samples<=320 or not .08<=depth<=3:raise ValueError('Use 48 to 320 samples and a depth from 0.08 to 3.')
     if not (0<=roughness<=1 and 0<=metallic<=1):raise ValueError('Material outside [0,1]')
@@ -101,6 +107,7 @@ def recover(image,dest,*,mask=None,side=None,samples=156,depth=1.,roughness=.43,
     checks=inspect(model)
     checks.update(topology(f))
     report={'input_sha256':hashlib.sha256(Path(image).read_bytes()).hexdigest(),
+        'subject_category':subject_category,'draft_only':bool(draft_only),
         'segmentation':info,'geometry':checks,'method':form,'source_size':im.size,'lattice':[w,h],
         'side_source':hashlib.sha256(Path(side).read_bytes()).hexdigest() if side else None,
         'camera_elevation':elev,'depth':('revolution' if form!='medial' else depth if not side else 'side envelope'),'scale':float(scale),
@@ -127,6 +134,10 @@ def recover(image,dest,*,mask=None,side=None,samples=156,depth=1.,roughness=.43,
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--form',choices=['medial','hollow','turned'],default='medial')
+    ap.add_argument('--subject-category',choices=['object','portrait','creature','subject'],required=True,
+                    help='Declare the subject type after inspecting the input.')
+    ap.add_argument('--draft-only',action='store_true',
+                    help='Allow a non-final silhouette diagnostic for compound subjects.')
     ap.add_argument('--image',required=True);ap.add_argument('--out',required=True)
     ap.add_argument('--mask');ap.add_argument('--side');ap.add_argument('--samples',type=int,default=156)
     ap.add_argument('--depth',type=float,default=1.)

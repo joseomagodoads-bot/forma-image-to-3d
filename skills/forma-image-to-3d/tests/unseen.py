@@ -80,7 +80,7 @@ def main():
     from inspect_glb import load
 
     def run(path,dest):
-        subprocess.run([sys.executable,'-B',str(scripts/'reconstruct.py'),'--form','medial',
+        subprocess.run([sys.executable,'-B',str(scripts/'reconstruct.py'),'--subject-category','object','--form','medial',
                         '--samples','156','--image',str(path),'--out',str(dest)],
                        stdout=subprocess.DEVNULL, check=True)
         report=json.loads((dest/'audit.json').read_text(encoding='utf-8'))

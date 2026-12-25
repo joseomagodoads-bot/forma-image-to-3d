@@ -36,10 +36,10 @@ def _locks(seed):
     # A gentle lateral drift keeps the fine strands together as a lock turns.
     s = u + .012*np.sin(v+3*u) + .006*np.cos(2*v-7*u)
     height = np.zeros_like(s)
-    for freq in rng.choice(np.arange(19, 117), 18, replace=False):
+    for freq in rng.choice(np.arange(28, 157), 24, replace=False):
         a, b = rng.uniform(0, 2*np.pi, 2)
         height += np.cos(freq*s + a + .62*np.sin(v+b)) / np.sqrt(freq)
-    return np.tanh(1.45*height)
+    return np.tanh(1.62*height)
 
 
 def apply(mats, directory):

@@ -18,9 +18,9 @@ def lock(name,guides,mat='hair',seed=0,steps=6,sides=20,axis=None,twist=0.):
     Q=np.array(Q);N=np.cross(t,Q);tw=(twist*u)[:,None];q=Q*np.cos(tw)+N*np.sin(tw);b=np.cross(t,q)
     a=np.arange(sides)*2*np.pi/sides;X=np.cos(a)[None,:];Y=np.sin(a)[None,:]
     rr=X*r[:,None];ridge=np.sin(9.4*X+.6*seed+1.6*u[:,None])
-    dd=Y*d[:,None]*(.97+.052*ridge+.015*np.sin(20*X-3*u[:,None]+seed))
+    dd=Y*d[:,None]*(.97+.034*ridge+.012*np.sin(20*X-3*u[:,None]+seed))
     coords=xyz[:,None,:]+rr[...,None]*q[:,None,:]+dd[...,None]*b[:,None,:]
-    c=(.77+.085*ridge+.06*np.sin(3*X+seed)+.058*np.cos(17*X+seed+u[:,None]))*(.92+.08*np.sin(u[:,None]*np.pi))
+    c=(.79+.056*ridge+.045*np.sin(3*X+seed)+.043*np.cos(17*X+seed+u[:,None]))*(.92+.08*np.sin(u[:,None]*np.pi))
     col=np.clip(np.stack([c,c,c+.035],axis=-1),0,1)
     p=grid(name,coords,mat,colors=col,wrap=True)
     z=n*sides;i=np.arange(sides);j=(i+1)%sides

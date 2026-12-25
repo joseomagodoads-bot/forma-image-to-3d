@@ -13,10 +13,10 @@ The host interprets the scene, chooses a method and separates components. Changi
 Use a new output folder on each run. Run commands from the skill directory.
 
 ```bash
-python scripts/reconstruct.py --image input.png --out trial --render
-python scripts/reconstruct.py --image cup.png --form hollow --out open-vessel --render
-python scripts/reconstruct.py --image bottle.jpg --form turned --out closed-vessel --render
-python scripts/reconstruct.py --image front.png --mask mask.png --side profile.png --out side-guided --render
+python scripts/reconstruct.py --subject-category object --image input.png --out trial --render
+python scripts/reconstruct.py --subject-category object --image cup.png --form hollow --out open-vessel --render
+python scripts/reconstruct.py --subject-category object --image bottle.jpg --form turned --out closed-vessel --render
+python scripts/reconstruct.py --subject-category object --image front.png --mask mask.png --side profile.png --out side-guided --render
 python scripts/audit_studio.py trial trial/check.json
 ```
 

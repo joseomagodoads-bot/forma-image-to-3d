@@ -80,7 +80,7 @@ def verify(tmp):
     a=obj/'inputs/reference.png'
     b=portrait/'inputs/reference.png'
     r=tmp/'direct'
-    run('reconstruct','--image',a,'--out',r,'--samples',72)
+    run('reconstruct','--subject-category','object','--image',a,'--out',r,'--samples',72)
     basic=read(r/'audit.json')
     check('direct_source',basic['input_sha256']==digest(a),basic['geometry']['triangles'])
     cli('direct_audit','audit_studio',r,r/'check.json',success=True)
