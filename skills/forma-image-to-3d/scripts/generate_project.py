@@ -15,7 +15,7 @@ from local_stage import Stage,compile_local
 from uv_cleanup import repair
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--project',required=True);ap.add_argument('--manifest',default='contracts/runtime.json');ap.add_argument('--render',action='store_true');ap.add_argument('--standalone', action='store_true',help='Legacy manifest without an associated image');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--project',required=True);ap.add_argument('--manifest',default='contracts/runtime.json');ap.add_argument('--render',action='store_true');ap.add_argument('--standalone', action='store_true',help='Legacy manifest without an associated image');ap.add_argument('--strict-alignment',action='store_true');a=ap.parse_args()
     project=Path(a.project).resolve();manifest=(project/a.manifest).resolve()
     if not manifest.is_relative_to(project):raise ValueError('Manifest must stay in project')
     cfg=json.loads(manifest.read_text(encoding='utf8'));parts=[];loaded=[]
@@ -35,6 +35,16 @@ def main():
         reading=prepare(context['source'],json.loads(plan.read_text(encoding='utf8')),project/'evidence'/'reading')
         check_modules(reading,[q['id'] for q in cfg['components'] if q.get('build',True)])
         context['reading']=reading
+    alignment=None
+    if cfg.get('alignment_plan'):
+        p=(project/cfg['alignment_plan']).resolve()
+        if not p.is_relative_to(project) or not context.get('source'):
+            raise ValueError('Alignment annotations must belong to this image project.')
+        alignment=json.loads(p.read_text(encoding='utf8'))
+        if alignment.get('reference_sha256')!=context['reference_sha256']:
+            raise ValueError('Alignment annotations do not belong to this source.')
+    if a.strict_alignment and alignment is None:
+        raise ValueError('Strict alignment requires an alignment_plan in the manifest.')
     sys.path.insert(0,str(project/'components'))
     for item in cfg['components']:
         path=(project/item['path']).resolve()
@@ -60,6 +70,11 @@ def main():
     report['components']=[{'id':i['id'],'path':i['path'],'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for i,m,p in loaded]
     scene_binary(parts,cfg['materials'],out/'scene.f3')
     (out/'pair.json').write_text(json.dumps(dict(glb=glb.name,scene='scene.f3',reference_sha256=context['reference_sha256'])))
+    registered=None
+    if alignment is not None:
+        from align_reference import align
+        registered=align(context['source'],glb,alignment,project/'evidence'/'alignment')
+        report['image_alignment']={k:registered[k] for k in ('status','fit_rms_px','camera_warnings','tickets')}
     (out/'build_report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf8')
     if a.render:
         st=Stage(out,compile_local(out),'scene')
@@ -68,6 +83,11 @@ def main():
         lo,hi=np.asarray(report['bounds']);center=(lo+hi)/2
         extent=c.get('extent',1.13*max((hi-lo)*[h/w,1,h/w]))
         frame=(w,h,c.get('yaw',0),c.get('pitch',0),c.get('center_x',center[0]),c.get('center_y',center[1]),c.get('center_z',center[2]),extent)
+        if registered is not None:
+            q=registered['camera']; sw,sh=registered['size']; ratio=min(1,1200/max(sw,sh))
+            aligned=(round(sw*ratio),round(sh*ratio),q['yaw'],q['pitch'],*q['center'],q['extent'])
+            st.save("aligned_preview",*aligned,roll=q['roll'],ss=ss)
+            st.save("aligned_clay",*aligned,mode=1,roll=q['roll'],ss=ss)
         st.save("preview",*frame,ss=ss)
         st.save("clay",*frame,mode=1,ss=ss)
         for name,yaw,pitch in [('front',0,0),('back',180,0),('left',-90,0),('right',90,0),('top',0,90),('bottom',0,-90)]:
@@ -75,5 +95,7 @@ def main():
             rgba=st.view(*frame,mode=3,ss=ss)
             rgba.putalpha(st.view(*frame,mode=2,ss=ss).getchannel(0))
             rgba.save(out/(name+'.png'))
+    if a.strict_alignment and registered['status']!='points_within_tolerance':
+        raise SystemExit('Registration failed: inspect evidence/alignment/alignment.json. This is a draft, not an accepted match.')
     print(json.dumps({'file':str(glb),'triangles':report['triangles'],'parts':report['parts'],'visual_quality':'requires independent review'},ensure_ascii=False))
 if __name__=='__main__':main()

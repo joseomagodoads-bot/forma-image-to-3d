@@ -17,6 +17,10 @@ Declare the subject category when using the isolated-volume CLI. Do not use its 
 
 Compare with the source at a fixed camera and scale. Include a close-up of important landmarks, a neutral clay view and an independently rendered side/rear view of the same exported geometry. Label unseen surfaces as inferred. Do not use outline overlap as the only acceptance check.
 
+## Register the image and close the correction loop
+
+For fidelity work, use [registration and correction](references/alignment.md). The host records visible image landmarks before building, including holdouts, mesh-group ownership and uncertainty. Export a coarse draft and run `scripts/align_reference.py` against the actual GLB. A large residual or a camera at the search edge is a stop signal: verify correspondences and geometry before texture work. Keep the first camera and corrections reproducible. Run the same check on a revised draft, inspecting the annotated overlay and both the shaded and clay renders. Do not use inferred coordinates as measured reference pixels. Cross-host handoffs exchange the same JSON, not provider-specific calls.
+
 ## Select the construction method
 
 Read [adaptive reconstruction](references/adaptive.md). Start from the current input and define a visible failure condition. If a screenshot shows a previous defect, retrieve the original reference and use the screenshot to diagnose the discrepancy. The host interprets the scene and chooses a method. The local scripts perform the calculations.
