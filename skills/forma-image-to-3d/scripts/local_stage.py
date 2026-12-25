@@ -21,11 +21,12 @@ class Stage:
         self.bin=program; self.mesh=dest/(name+'.f3');self.ao=dest/(name+'.field')
     def bake(self,n):
         subprocess.run([self.bin,'bake',self.mesh,self.ao,str(n)],check=True)
-    def view(self,w,h,yaw,pitch,x,y,z,extent,mode=0,roll=0,ss=1):
+    def view(self,w,h,yaw,pitch,x,y,z,extent,mode=0,roll=0,ss=1,perspective=None):
         with tempfile.TemporaryDirectory(dir=self.dest) as d:
             target=Path(d)/'photo.ppm'
             subprocess.run([self.bin,'view',self.mesh,self.ao,target,
-                *map(str,(w*ss,h*ss,yaw,pitch,x,y,z,extent,mode,roll))],check=True)
+                *map(str,(w*ss,h*ss,yaw,pitch,x,y,z,extent,mode,roll)),
+                *([] if perspective is None else [str(perspective[0]*ss),str(perspective[1])])],check=True)
             with Image.open(target) as im:
                 return im.resize((w,h),Image.Resampling.LANCZOS)
     def save(self,name,*args,**kw):

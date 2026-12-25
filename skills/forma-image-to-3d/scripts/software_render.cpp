@@ -62,9 +62,19 @@ V mappedNormal(V n,const UVFrame&frame,V sample,float strength){
  V b=cross(n,t);if(dot(b,frame.bitangent)<0)b=b*-1.f;
  V local={(sample.x*2-1)*strength,(sample.y*2-1)*strength,sample.z*2-1};return norm(t*local.x+b*local.y+n*local.z);
 }
-struct Basis{V right,up,forward,center;float scale;int width,height;};
-struct Proj{float x,y,z;};
-Proj project(V p,const Basis& b){V q=p-b.center;return{dot(q,b.right)*b.scale+b.width*.5f,b.height*.5f-dot(q,b.up)*b.scale,dot(q,b.forward)};}
+struct Basis{V right,up,forward,center;float scale;int width,height;float focal=0,distance=0;};
+struct Proj{float x,y,z;float invw=1;};
+Proj project(V p,const Basis& b){
+ V q=p-b.center;float z=dot(q,b.forward);
+ float inv=b.focal>0?1.f/std::max(.001f,b.distance-z):1.f;
+ float s=b.focal>0?b.focal*inv:b.scale;
+ return{dot(q,b.right)*s+b.width*.5f,b.height*.5f-dot(q,b.up)*s,z,inv};
+}
+void correctWeights(const Proj&a,const Proj&b,const Proj&c,float&u,float&v){
+ if(a.invw==1.f&&b.invw==1.f&&c.invw==1.f)return;
+ float r=1-u-v;float sum=u*a.invw+v*b.invw+r*c.invw;
+ u=u*a.invw/sum;v=v*b.invw/sum;
+}
 float edge(float ax,float ay,float bx,float by,float x,float y){return (x-ax)*(by-ay)-(y-ay)*(bx-ax);}
 // Sample coverage independently for each blocker and light direction. The
 // depth map still keeps opaque blockers that lie behind a transmitted ray.
@@ -152,6 +162,7 @@ Layers raster(std::vector<Pix>&buf,const Basis&base,const std::vector<Vertex>&v,
                    !acceptEdge(side(a,b,px,py),a,b,ar<0)))continue;
        float u=edge(b.x,b.y,c.x,c.y,px,py)/ar,w=edge(c.x,c.y,a.x,a.y,px,py)/ar,r=1-u-w;
        if(!pass && (u<-.00001f||w<-.00001f||r<-.00001f))continue;
+       correctWeights(a,b,c,u,w);r=1-u-w;
        float z=u*a.z+w*b.z+r*c.z;
        int i=y*base.width+x;auto&pxl=buf[i];
        if(pass){if(z>pxl.depth)layers.insert(i,z,face);}
@@ -177,6 +188,7 @@ V composite(const Layers&layers,const Pix&solid,int i,int x,int y,int mode,
    auto a=layers.coords[t.a],b=layers.coords[t.b],c=layers.coords[t.c];
    float ar=edge(a.x,a.y,b.x,b.y,c.x,c.y);
    float u=edge(b.x,b.y,c.x,c.y,x+.5f,y+.5f)/ar,w=edge(c.x,c.y,a.x,a.y,x+.5f,y+.5f)/ar;
+   correctWeights(a,b,c,u,w);
    color=mix(color,shade(interpolate(v,t,hit.face,hit.depth,u,w)),alpha);
  }
  if(mode==2)return {coverage,coverage,coverage};

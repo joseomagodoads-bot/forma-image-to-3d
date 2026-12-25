@@ -15,7 +15,7 @@ from local_stage import Stage,compile_local
 from uv_cleanup import repair
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--project',required=True);ap.add_argument('--manifest',default='contracts/runtime.json');ap.add_argument('--render',action='store_true');ap.add_argument('--standalone', action='store_true',help='Legacy manifest without an associated image');ap.add_argument('--strict-alignment',action='store_true');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--project',required=True);ap.add_argument('--manifest',default='contracts/runtime.json');ap.add_argument('--render',action='store_true');ap.add_argument('--standalone', action='store_true',help='Legacy manifest without an associated image');ap.add_argument('--strict-alignment',action='store_true');ap.add_argument('--camera-evidence-only',action='store_true');a=ap.parse_args()
     project=Path(a.project).resolve();manifest=(project/a.manifest).resolve()
     if not manifest.is_relative_to(project):raise ValueError('Manifest must stay in project')
     cfg=json.loads(manifest.read_text(encoding='utf8'));parts=[];loaded=[]
@@ -35,6 +35,28 @@ def main():
         reading=prepare(context['source'],json.loads(plan.read_text(encoding='utf8')),project/'evidence'/'reading')
         check_modules(reading,[q['id'] for q in cfg['components'] if q.get('build',True)])
         context['reading']=reading
+    camera_evidence=perspective=None
+    if cfg.get('camera_evidence_plan'):
+        from camera_gate import infer,examine_perspective_candidate
+        ep=(project/cfg['camera_evidence_plan']).resolve()
+        if not ep.is_relative_to(project) or not context.get('source'):raise ValueError('Camera evidence must use the original project image.')
+        source_plan=json.loads(ep.read_text())
+        evidence=camera_evidence=infer(context['source'],source_plan,project/'evidence'/'camera')
+        if a.camera_evidence_only:
+            print(json.dumps({k:evidence[k] for k in ('status','reasons','next_stage')}))
+            raise SystemExit(0 if evidence['status']=='camera_evidence_passed' else 2)
+        if evidence['status']!='camera_evidence_passed':
+            raise SystemExit('Camera evidence failed. No geometry was regenerated; inspect evidence/camera/camera-evidence.json.')
+        if a.strict_alignment:
+            raise SystemExit('Strict orthographic-landmark alignment is not a perspective certificate; review perspective views separately.')
+        if a.render:
+            perspective=cfg.get('perspective_view')
+            if not perspective:raise SystemExit('Camera evidence passed, but no explicit perspective_view was supplied. Do not substitute an orthographic render.')
+            q=examine_perspective_candidate(context['source'],source_plan,perspective)
+            (project/'evidence'/'camera'/'candidate.json').write_text(json.dumps(q,indent=2))
+            if not q['passed']:raise SystemExit('Candidate perspective disagrees with source edges. No geometry was regenerated.')
+    elif a.camera_evidence_only:
+        raise ValueError('Manifest requires camera_evidence_plan.')
     alignment=None
     if cfg.get('alignment_plan'):
         p=(project/cfg['alignment_plan']).resolve()
@@ -88,6 +110,13 @@ def main():
             aligned=(round(sw*ratio),round(sh*ratio),q['yaw'],q['pitch'],*q['center'],q['extent'])
             st.save("aligned_preview",*aligned,roll=q['roll'],ss=ss)
             st.save("aligned_clay",*aligned,mode=1,roll=q['roll'],ss=ss)
+        if perspective is not None:
+            sw,sh=camera_evidence['size'];ratio=min(1,1200/max(sw,sh))
+            cw,ch=round(sw*ratio),round(sh*ratio);pc=perspective
+            pf=(cw,ch,pc.get('yaw',0),pc.get('pitch',0),*pc['center'],float(extent))
+            pp=(pc['focal_px']*ratio,pc['distance'])
+            st.save('perspective_draft',*pf,roll=pc.get('roll',0),ss=ss,perspective=pp)
+            st.save('perspective_clay',*pf,roll=pc.get('roll',0),mode=1,ss=ss,perspective=pp)
         st.save("preview",*frame,ss=ss)
         st.save("clay",*frame,mode=1,ss=ss)
         for name,yaw,pitch in [('front',0,0),('back',180,0),('left',-90,0),('right',90,0),('top',0,90),('bottom',0,-90)]:

@@ -17,6 +17,15 @@ Declare the subject category when using the isolated-volume CLI. Do not use its 
 
 Compare with the source at a fixed camera and scale. Include a close-up of important landmarks, a neutral clay view and an independently rendered side/rear view of the same exported geometry. Label unseen surfaces as inferred. Do not use outline overlap as the only acceptance check.
 
+## Rigid references: qualify the camera before regeneration
+
+For a rigid object with visible planes, run [camera-first review](references/camera-first.md)
+before fitting cosmetic landmarks. A front render cannot pass as a 3/4 reference
+when the rigid projected axes disagree. Stop on camera evidence failure; do not
+rebuild or polish the draft to compensate. Keep shape/cavity, materials (color,
+roughness, relief), and symbols (UV/decal) as independent comparisons. A passing pinhole evidence check alone does not certify the draft: render with
+an explicitly documented perspective camera, not the orthographic default.
+
 ## Register the image and close the correction loop
 
 For fidelity work, use [registration and correction](references/alignment.md). The host records visible image landmarks before building, including holdouts, mesh-group ownership and uncertainty. Export a coarse draft and run `scripts/align_reference.py` against the actual GLB. A large residual or a camera at the search edge is a stop signal: verify correspondences and geometry before texture work. Keep the first camera and corrections reproducible. Run the same check on a revised draft, inspecting the annotated overlay and both the shaded and clay renders. Do not use inferred coordinates as measured reference pixels. Cross-host handoffs exchange the same JSON, not provider-specific calls.

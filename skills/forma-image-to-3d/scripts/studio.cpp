@@ -210,10 +210,19 @@ int main(int argc,char**argv){
  std::vector<V> lights(d.v.size());std::ifstream field(argv[3],std::ios::binary);
  field.read((char*)lights.data(),lights.size()*sizeof(V));if(!field)return 4;
  float yaw=std::stof(argv[7])*PI/180,pitch=std::stof(argv[8])*PI/180,extent=std::stof(argv[12]);
+ if(argc==16){std::cerr<<"Perspective needs focal length and camera distance together\n";return 6;}
  int mode=std::stoi(argv[13]);float roll=argc>14?std::stof(argv[14])*PI/180:0;
  Basis b;b.forward=norm({std::sin(yaw)*std::cos(pitch),std::sin(pitch),std::cos(yaw)*std::cos(pitch)});
  V right=norm({std::cos(yaw),0,-std::sin(yaw)});b.right=right*std::cos(roll)+cross(b.forward,right)*std::sin(roll);b.up=cross(b.forward,b.right);
  b.center={std::stof(argv[9]),std::stof(argv[10]),std::stof(argv[11])};b.scale=h/extent;b.width=w;b.height=h;
+ if(argc>=17){
+   b.focal=std::stof(argv[15]);b.distance=std::stof(argv[16]);
+   if(!std::isfinite(b.focal) || !std::isfinite(b.distance) || b.focal<=0 || b.distance<=0)return 6;
+   for(const auto& v:d.v)if(b.distance-dot(v.p-b.center,b.forward)<=.01f){
+     std::cerr<<"Perspective would clip the mesh at the camera; choose a farther documented position.\n";return 6;
+   }
+   b.scale=b.focal/b.distance;
+ }
  std::vector<Pix>buf(w*h);auto layers=raster(buf,b,d.v,d.f,d.m,mode);
  const auto &coords=layers.coords;
  std::vector<uint8_t> out(w*h*3);float floor=0;for(auto &v:d.v)floor=std::min(floor,v.p.y);auto ground=project({0,floor,0},b);
@@ -242,6 +251,7 @@ int main(int argc,char**argv){
     auto t=d.f[p.face];auto a=coords[t.a],c=coords[t.b],e=coords[t.c];
     float ar=edge(a.x,a.y,c.x,c.y,e.x,e.y);
     float u=edge(c.x,c.y,e.x,e.y,x+.5f,y+.5f)/ar,v=edge(e.x,e.y,a.x,a.y,x+.5f,y+.5f)/ar;
+    correctWeights(a,c,e,u,v);
     V s=lights[t.a]*u+lights[t.b]*v+lights[t.c]*(1-u-v);
     float ao=aoSS(buf,x,y,b,p,dot(p.n,b.forward)>0?p.n:p.n*-1.f);
     UVFrame fr=d.frames[p.face];
@@ -250,7 +260,7 @@ int main(int argc,char**argv){
         fr.bitangent=A.bitangent*u+B.bitangent*v+C.bitangent*(1-u-v);
         fr.tangent=A.tangent*u+B.tangent*v+C.tangent*(1-u-v);
     }
-    return shade(p,d.m[p.mat],d.maps[p.mat],fr,s,b.forward,ao,mode==1);
+    return shade(p,d.m[p.mat],d.maps[p.mat],fr,s,b.focal>0?norm(b.center+b.forward*b.distance-p.p):b.forward,ao,mode==1);
   });
   float noiseD=((unsigned(x)*14867u+unsigned(y)*849991u+unsigned(y*x)*4001u)%131u)/131.f-.5f;
   float q[3]={col.x,col.y,col.z};for(int k=0;k<3;k++)out[i*3+k]=(uint8_t)std::round(255*sat(mode==2?q[k]:srgb(film(q[k]))+.0027f*noiseD));
